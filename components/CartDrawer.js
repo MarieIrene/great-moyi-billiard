@@ -1,0 +1,77 @@
+"use client";
+import { useEffect, useRef } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { FiMinus, FiPlus, FiX } from "react-icons/fi";
+import { useCart } from "./Providers";
+import ProductArt from "./ProductArt";
+import { fixedPrice, formatRWF, priceLabel } from "@/lib/format";
+
+export function Quantity({ value, onChange, min = 1, max = 99, label }) {
+  return (
+    <div className="qty" role="group" aria-label={label}>
+      <button type="button" onClick={() => onChange(value - 1)} disabled={value <= min} aria-label="One less"><FiMinus /></button>
+      <output>{value}</output>
+      <button type="button" onClick={() => onChange(value + 1)} disabled={value >= max} aria-label="One more"><FiPlus /></button>
+    </div>
+  );
+}
+
+export default function CartDrawer() {
+  const { items, open, setOpen, setQty } = useCart();
+  const ref = useRef(null);
+  const pathname = usePathname();
+
+  useEffect(() => setOpen(false), [pathname, setOpen]);
+
+  useEffect(() => {
+    const dialog = ref.current;
+    if (open && !dialog.open) dialog.showModal();
+    if (!open && dialog.open) dialog.close();
+  }, [open]);
+
+  const known = items.reduce((sum, i) => sum + (fixedPrice(i) || 0) * i.qty, 0);
+  const unpriced = items.some((i) => fixedPrice(i) == null);
+
+  return (
+    <dialog ref={ref} className="drawer" aria-label="Your cart" onClose={() => setOpen(false)} onClick={(e) => e.target === ref.current && setOpen(false)}>
+      <div className="drawer-inner">
+        <div className="drawer-head">
+          <h2>Your cart</h2>
+          <button className="icon-btn" onClick={() => setOpen(false)} aria-label="Close cart"><FiX /></button>
+        </div>
+        {items.length === 0 ? (
+          <div className="drawer-empty">
+            <p>Your cart is empty.</p>
+            <Link href="/products" className="btn btn-ink" onClick={() => setOpen(false)}>Browse the shop</Link>
+          </div>
+        ) : (
+          <>
+            <ul className="cart-lines">
+              {items.map((i) => (
+                <li key={`${i.id}-${i.size}`}>
+                  <div className="cart-thumb"><ProductArt product={i} /></div>
+                  <div>
+                    <Link href={`/products/${i.id}`} onClick={() => setOpen(false)}><b>{i.name}</b></Link>
+                    <p className="small muted">{[i.size, priceLabel(i)].filter(Boolean).join(" · ")}</p>
+                    <div className="cart-line-tools">
+                      <Quantity value={i.qty} onChange={(q) => setQty(i, q)} label={`Quantity of ${i.name}`} />
+                      <button className="text-btn" onClick={() => setQty(i, 0)}>Remove</button>
+                    </div>
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <div className="drawer-foot">
+              {known > 0 && <p className="sum-row"><span>{unpriced ? "Items with a set price" : "Subtotal"}</span><b>{formatRWF(known)}</b></p>}
+              <p className="small muted">
+                {unpriced ? "We will confirm the other prices before you pay." : "Delivery is confirmed before you pay."}
+              </p>
+              <Link href="/checkout" className="btn btn-gold btn-block" onClick={() => setOpen(false)}>Continue to order</Link>
+            </div>
+          </>
+        )}
+      </div>
+    </dialog>
+  );
+}

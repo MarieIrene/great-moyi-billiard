@@ -1,0 +1,8 @@
+node_modules
+.next
+.env
+.env.local
+
+# Customer data and uploads: never commit these
+data/*
+!data/products.json

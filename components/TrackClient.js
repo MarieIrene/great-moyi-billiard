@@ -1,0 +1,199 @@
+"use client";
+import { useCallback, useEffect, useState } from "react";
+import Link from "next/link";
+import { useSettings, useUser } from "./Providers";
+import Ball, { Shine } from "./Ball";
+import ContactLink from "./ContactLink";
+import { rememberRef, savedRefs, send } from "@/lib/client";
+import { formatDay, formatRWF, formatWhen } from "@/lib/format";
+import { BOOKING_STATUSES, ORDER_STATUSES, labelOf } from "@/lib/workflow";
+
+function Steps({ record }) {
+  const list = record.kind === "order" ? ORDER_STATUSES : BOOKING_STATUSES;
+  if (record.status === "cancelled") return <p className="notice notice-bad"><b>This {record.kind} is cancelled.</b></p>;
+  const steps = list.filter((s) => s.id !== "cancelled");
+  const current = steps.findIndex((s) => s.id === record.status);
+  return (
+    <ol className="progress">
+      {steps.map((s, i) => (
+        <li key={s.id} className={i <= current ? "done" : ""} aria-current={i === current ? "step" : undefined}>
+          {i === current && <svg key={s.id} className="marker" viewBox="-20 -20 40 40" aria-hidden="true"><Ball n={8} /><Shine /></svg>}
+          {s.customer}
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+function OrderDetails({ record }) {
+  const { totals } = record;
+  return (
+    <>
+      <table className="lines">
+        <thead><tr><th>Item</th><th>Qty</th><th>Price</th></tr></thead>
+        <tbody>
+          {record.items.map((i, n) => (
+            <tr key={n}>
+              <td>{i.name}{i.size && ` (${i.size})`}</td>
+              <td>{i.qty}</td>
+              <td>{i.unitPrice == null ? "To be confirmed" : formatRWF(i.unitPrice * i.qty)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      {totals.discount > 0 && <p className="sum-row"><span>Discount</span><span>−{formatRWF(totals.discount)}</span></p>}
+      <p className="sum-row">
+        <span>{record.fulfilment === "pickup" ? "Pickup" : `Delivery to ${record.location}`}</span>
+        <span>{record.deliveryFee == null ? "To be confirmed" : record.deliveryFee ? formatRWF(record.deliveryFee) : "Free"}</span>
+      </p>
+      <p className="sum-row sum-total"><span>{totals.final ? "Total" : "Total so far"}</span><b>{formatRWF(totals.total)}</b></p>
+    </>
+  );
+}
+
+function BookingDetails({ record }) {
+  const rows = [
+    ["Service", record.service],
+    ["Date", `${formatDay(record.date)} at ${record.time}`],
+    ["Place", record.atShowroom ? "Our showroom" : record.location],
+    ["Team member", record.technician],
+    ["Price", record.price == null ? "To be confirmed" : record.price ? formatRWF(record.price) : "Free"],
+  ];
+  return (
+    <dl className="facts">
+      {rows.filter(([, v]) => v).map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+    </dl>
+  );
+}
+
+function Payment({ record, onPay, busy }) {
+  const settings = useSettings();
+  if (record.paymentStatus === "paid") return <p className="notice notice-ok"><b>Paid.</b> Thank you, we have received your payment.</p>;
+  if (record.paymentStatus === "refunded") return <p className="notice">Your payment has been refunded.</p>;
+  if (!record.canPay) return null;
+  const amount = record.kind === "order" ? record.totals.total : record.price;
+  return (
+    <section className="pay">
+      <h3>Pay {formatRWF(amount)} with MoMo</h3>
+      {record.paymentStatus === "submitted" && <p className="notice notice-ok">We are checking transaction <b>{record.txId}</b>. If you made a mistake, send it again below.</p>}
+      {settings.momoCode ? (
+        <>
+          <dl className="facts">
+            <div><dt>MoMo number or code</dt><dd>{settings.momoCode}</dd></div>
+            {settings.momoName && <div><dt>Name</dt><dd>{settings.momoName}</dd></div>}
+          </dl>
+          <form className="form" onSubmit={(e) => { e.preventDefault(); onPay(new FormData(e.currentTarget).get("txId")); }}>
+            <label>Transaction ID, from your MoMo message<input name="txId" required minLength={4} maxLength={60} autoComplete="off" /></label>
+            <button className="btn btn-gold" disabled={busy}>I have paid</button>
+          </form>
+        </>
+      ) : (
+        <>
+          <p>Our team will send you the payment details.</p>
+          <ContactLink text={`Hello, I would like to pay for ${record.ref}.`}>Ask for payment details</ContactLink>
+        </>
+      )}
+    </section>
+  );
+}
+
+export default function TrackClient({ initialRef = "", isNew = false }) {
+  const isCustomer = useUser()?.role === "customer";
+  const [ref, setRef] = useState(initialRef);
+  const [phone, setPhone] = useState("");
+  const [foundWith, setFoundWith] = useState(""); // the phone number that opened the record
+  const [record, setRecord] = useState(null);
+  const [saved, setSaved] = useState([]);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+
+  // Customers can open the orders in their own account without a phone number.
+  const request = useCallback(async (body, quiet = false) => {
+    setBusy(true);
+    setError("");
+    try {
+      const { item } = await send("/api/track", body);
+      setRecord(item);
+      setRef(item.ref);
+      setFoundWith(body.phone);
+      if (body.phone) setPhone(body.phone);
+      if (body.phone && !isCustomer) {
+        rememberRef(item.ref, body.phone);
+        setSaved(savedRefs());
+      }
+    } catch (err) {
+      if (!quiet) setError(err.message);
+      if (!body.action) setRecord(null);
+    } finally {
+      setBusy(false);
+    }
+  }, [isCustomer]);
+
+  useEffect(() => {
+    const list = savedRefs();
+    setSaved(list);
+    const match = list.find((r) => r.ref === initialRef);
+    if (match) request(match);
+    else if (initialRef && isCustomer) request({ ref: initialRef, phone: "" }, true);
+  }, [initialRef, isCustomer, request]);
+
+  const act = (action, extra) => request({ ref: record.ref, phone: foundWith, action, ...extra });
+
+  return (
+    <div className="track">
+      {isNew && initialRef && (
+        <div className="notice notice-ok" role="status">
+          <h2>Thank you, we have received your request.</h2>
+          <p>Your reference is <b className="ref">{initialRef}</b>. {isCustomer ? <>You can find it at any time in <Link href="/account" className="link">My account</Link>.</> : "Keep it: you need it with your phone number to come back to this page."} Our team will contact you to confirm.</p>
+        </div>
+      )}
+
+      <form className="form track-form" onSubmit={(e) => { e.preventDefault(); request({ ref, phone }); }}>
+        <label>Reference<input value={ref} onChange={(e) => setRef(e.target.value)} required maxLength={20} placeholder="GMO-ABC234" autoComplete="off" /></label>
+        <label>Phone number<input value={phone} onChange={(e) => setPhone(e.target.value)} type="tel" required maxLength={30} autoComplete="tel" /></label>
+        <button className="btn btn-ink" disabled={busy}>{busy ? "Checking…" : "Check status"}</button>
+      </form>
+      {saved.length > 0 && (
+        <p className="saved-refs">
+          <span className="muted">On this device:</span>
+          {saved.map((r) => <button key={r.ref} className="text-btn" onClick={() => request(r)}>{r.ref}</button>)}
+        </p>
+      )}
+      {error && <p className="form-error" role="alert">{error}</p>}
+
+      {record && (
+        <article className="record">
+          <div className="record-head">
+            <div>
+              <h2>{record.kind === "order" ? "Order" : "Booking"} {record.ref}</h2>
+              <p className="muted">{record.name}, {formatWhen(record.createdAt)}</p>
+            </div>
+            <button className="btn btn-line btn-sm no-print" onClick={() => window.print()}>Print</button>
+          </div>
+          <p className="sr-only" aria-live="polite">
+            Status: {labelOf(record.kind === "order" ? ORDER_STATUSES : BOOKING_STATUSES, record.status, "customer")}
+          </p>
+          <Steps record={record} />
+          <div className="two-col">
+            <div>
+              {record.kind === "order" ? <OrderDetails record={record} /> : <BookingDetails record={record} />}
+              <Payment key={record.txId} record={record} busy={busy} onPay={(txId) => act("pay", { txId })} />
+            </div>
+            <div>
+              <h3>Updates</h3>
+              <ul className="history">
+                {[...record.history].reverse().map((h, n) => <li key={n}><b>{h.text}</b><span className="small muted">{formatWhen(h.at)}</span></li>)}
+              </ul>
+              <div className="actions no-print">
+                <ContactLink className="btn btn-line btn-sm" text={`Hello, I have a question about ${record.ref}.`}>Ask about this {record.kind}</ContactLink>
+                {record.canCancel && (
+                  <button className="text-btn danger" disabled={busy} onClick={() => window.confirm(`Cancel ${record.ref}?`) && act("cancel")}>Cancel this {record.kind}</button>
+                )}
+              </div>
+            </div>
+          </div>
+        </article>
+      )}
+    </div>
+  );
+}

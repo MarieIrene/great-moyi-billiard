@@ -1,0 +1,147 @@
+/* Shared by the public site and the admin: colours, text, buttons and forms. */
+:root {
+  /* The two brand colours. Every other shade below is mixed from them. */
+  --primary: #101820;
+  --secondary: #e5b80b;
+
+  /* For dark areas */
+  --raised: color-mix(in srgb, var(--primary) 93%, white);
+  --raised-2: color-mix(in srgb, var(--primary) 86%, white);
+  --cloth: color-mix(in srgb, var(--primary) 84%, white);
+  --line-dark: color-mix(in srgb, var(--primary) 78%, white);
+  --on-dark: color-mix(in srgb, var(--primary) 16%, white);
+
+  /* For light areas */
+  --mist: color-mix(in srgb, var(--primary) 5%, white);
+  --line: color-mix(in srgb, var(--primary) 16%, white);
+  --faint: color-mix(in srgb, var(--primary) 46%, white);
+  --field: color-mix(in srgb, var(--primary) 58%, white);
+  --muted: color-mix(in srgb, var(--primary) 74%, white);
+  --secondary-light: color-mix(in srgb, var(--secondary) 78%, white);
+  --secondary-soft: color-mix(in srgb, var(--secondary) 18%, white);
+
+  --radius: 12px;
+  --sans: var(--font-archivo), system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: var(--sans); color: var(--primary); background: var(--paper); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { margin: 0 0 0.5em; line-height: 1.1; font-stretch: 115%; font-weight: 750; letter-spacing: -0.018em; text-wrap: balance; }
+h1 { font-size: clamp(2.1rem, 4.6vw, 3.4rem); }
+h2 { font-size: clamp(1.5rem, 2.8vw, 2.15rem); }
+h3 { font-size: 1.15rem; letter-spacing: -0.01em; }
+p { margin: 0 0 1em; text-wrap: pretty; }
+p:last-child { margin-bottom: 0; }
+a { color: inherit; text-decoration: none; }
+img, svg, canvas { display: block; max-width: 100%; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+legend { padding: 0; }
+/* Gold and dark together, so the focus ring shows on every background */
+:focus-visible { outline: 3px solid var(--secondary); outline-offset: 2px; box-shadow: 0 0 0 7px var(--primary); }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+.muted { color: var(--muted); }
+.small { font-size: 0.86rem; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.link { display: inline-flex; align-items: center; gap: 0.4em; font-weight: 650; text-decoration: underline; text-decoration-color: var(--secondary); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.link:hover { text-decoration-color: currentColor; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+
+/* Buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.55em; min-height: 44px; padding: 0.55em 1.25em; border: 1.5px solid transparent; border-radius: 9px; background: none; font-weight: 700; line-height: 1.2; text-align: center; transition: background 0.15s, color 0.15s, border-color 0.15s; }
+.btn:disabled { opacity: 0.55; }
+.btn-gold { background: var(--secondary); color: var(--primary); }
+.btn-gold:hover:not(:disabled) { background: var(--secondary-light); }
+.btn-ink { background: var(--primary); color: white; }
+.btn-ink:hover:not(:disabled) { background: var(--raised-2); }
+.btn-line { border-color: currentColor; }
+.btn-line:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
+.btn-sm { min-height: 40px; padding: 0.4em 0.95em; font-size: 0.92rem; }
+.btn-lg { min-height: 52px; padding: 0.7em 1.6em; font-size: 1.05rem; }
+.btn-block { width: 100%; }
+.icon-btn { display: inline-grid; place-items: center; flex: none; width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 9px; background: none; font-size: 1.1rem; }
+.icon-btn:hover:not(:disabled) { border-color: currentColor; }
+.icon-btn:disabled { opacity: 0.35; }
+.text-btn { border: 0; background: none; padding: 0.5em 0; min-height: 40px; font-weight: 650; text-decoration: underline; text-underline-offset: 3px; }
+.danger { color: var(--primary); }
+
+/* Forms */
+.form { display: grid; gap: 1.1rem; align-content: start; }
+.form h2, .form h3 { margin: 0; }
+.form label { display: grid; gap: 0.35rem; font-weight: 600; font-size: 0.94rem; align-content: start; }
+.form input:not([type="checkbox"], [type="radio"], [type="color"], [type="range"], [type="file"], .hp), .form select, .form textarea,
+.filter-tools input, .filter-tools select, .admin-select {
+  width: 100%; min-height: 46px; padding: 0.6em 0.8em; border: 1px solid var(--field); border-radius: 9px; background-color: white; font-weight: 450; font-size: 1rem; color: var(--primary);
+}
+.form textarea { resize: vertical; }
+.form ::placeholder { color: var(--muted); opacity: 1; }
+.form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem; }
+.form-error { margin: 0; padding: 0.7rem 0.9rem; border-left: 5px solid var(--secondary); background: var(--mist); font-weight: 650; }
+.form-error::before { content: "!"; display: inline-grid; place-items: center; width: 1.4em; height: 1.4em; margin-right: 0.6em; border-radius: 50%; background: var(--primary); color: white; font-weight: 800; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.notice { margin: 0; padding: 1rem 1.15rem; border-radius: var(--radius); background: var(--mist); }
+.notice-ok { background: var(--secondary-soft); color: var(--primary); }
+.notice-bad { background: var(--primary); color: white; }
+
+.password { position: relative; }
+.form .password input { padding-right: 52px; }
+.password button { position: absolute; right: 1px; bottom: 1px; display: grid; place-items: center; width: 46px; height: 44px; border: 0; border-radius: 9px; background: none; font-size: 1.15rem; }
+.auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 12px; background: var(--mist); }
+.auth-tabs a { display: grid; place-items: center; min-height: 46px; padding: 0.3rem; border-radius: 9px; font-weight: 700; text-align: center; }
+.auth-tabs a[aria-current] { background: var(--primary); color: white; }
+
+/* A row of options where only one can be chosen */
+.choice legend, .felts legend, .rate legend { font-weight: 600; font-size: 0.94rem; margin-bottom: 0.45rem; }
+.choice > div { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.choice label, .felts label, .service-pick label { position: relative; display: block; }
+.choice input, .felts input, .service-pick input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; z-index: 1; }
+.choice span { display: grid; place-items: center; min-height: 44px; min-width: 52px; padding: 0.4em 1em; border: 1px solid var(--field); border-radius: 9px; font-weight: 650; text-align: center; }
+.choice input:checked + span { background: var(--primary); border-color: var(--primary); color: white; }
+.choice input:focus-visible + span, .felts input:focus-visible + span, .service-pick input:focus-visible + span, .rate input:focus-visible + svg { outline: 3px solid var(--secondary); outline-offset: 2px; box-shadow: 0 0 0 7px var(--primary); }
+
+/* Logo */
+.logo { display: block; flex: none; border-radius: 6px; }
+.logo-image { width: auto; height: 100%; aspect-ratio: 756 / 578; object-fit: contain; }
+
+/* Order totals and details */
+.sum-row { display: flex; justify-content: space-between; gap: 1rem; margin: 0 0 0.55rem; }
+.sum-row > :last-child { text-align: right; flex: none; font-variant-numeric: tabular-nums; }
+.sum-total { padding-top: 0.7rem; border-top: 1px solid var(--line); font-size: 1.15rem; font-weight: 700; }
+.facts { margin: 0 0 1.4rem; }
+.facts > div { display: grid; grid-template-columns: minmax(100px, 34%) 1fr; gap: 1rem; padding: 0.65rem 0; border-bottom: 1px solid var(--line); }
+.facts dt { color: var(--muted); }
+.facts dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.lines { width: 100%; border-collapse: collapse; margin-bottom: 1rem; }
+.lines th { text-align: left; font-size: 0.86rem; font-weight: 600; color: var(--muted); }
+.lines th, .lines td { padding: 0.6rem 0.6rem 0.6rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.lines th:last-child, .lines td:last-child { text-align: right; padding-right: 0; font-variant-numeric: tabular-nums; }
+.history { list-style: none; margin: 0 0 1.4rem; padding: 0; }
+.history li { display: grid; padding: 0.6rem 0; border-bottom: 1px solid var(--line); }
+
+/* Order and booking status */
+.status { display: inline-block; flex: none; padding: 0.18em 0.65em; border-radius: 6px; background: var(--mist); color: var(--primary); font-size: 0.84rem; font-weight: 650; white-space: nowrap; }
+/* Solid gold needs action, light gold is in progress, solid dark is finished,
+   and a crossed-out outline is closed. The words always say the same thing. */
+.status-new, .status-pending, .status-submitted { background: var(--secondary); color: var(--primary); }
+.status-confirmed, .status-preparing, .status-out, .status-in_progress, .status-contacted { background: var(--secondary-soft); color: var(--primary); box-shadow: inset 0 0 0 1px var(--secondary); }
+.status-completed, .status-paid, .status-done, .status-approved { background: var(--primary); color: white; }
+.status-cancelled, .status-refunded, .status-hidden { background: none; color: var(--muted); box-shadow: inset 0 0 0 1px var(--faint); text-decoration: line-through; }
+
+.not-found { background: var(--primary); color: white; min-height: 100vh; display: grid; justify-items: center; align-content: center; gap: 0.6rem; padding: 2rem 20px; text-align: center; }
+.not-found .logo-image { height: 190px; }
+.not-found .scene { width: min(460px, 100%); margin-bottom: 1.5rem; border-bottom: 3px solid var(--secondary); }
+.not-found .actions { justify-content: center; }
+
+@media (max-width: 600px) {
+  .form-row { grid-template-columns: minmax(0, 1fr); }
+}
+@media print {
+  .no-print { display: none !important; }
+}

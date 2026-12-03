@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { LogoImage } from "@/components/Logo";
 import PrintButton from "@/components/admin/PrintButton";
 import { adminPage } from "@/lib/admin";
-import { getOrders, getSettings } from "@/lib/db";
+import { getOrder, getSettings } from "@/lib/db";
 import { formatRWF, formatWhen } from "@/lib/format";
 import { site } from "@/lib/site";
 import { PAYMENT_STATUSES, labelOf, orderTotals } from "@/lib/workflow";
@@ -12,8 +12,7 @@ export const metadata = { title: "Order summary" };
 
 export default adminPage(async ({ params }) => {
   const { id } = await params;
-  const [orders, settings] = await Promise.all([getOrders(), getSettings()]);
-  const order = orders.find((o) => o.id === id);
+  const [order, settings] = await Promise.all([getOrder(id), getSettings()]);
   if (!order) notFound();
   const totals = orderTotals(order);
   return (

@@ -3,6 +3,5 @@ node_modules
 .env
 .env.local
 
-# Customer data and uploads: never commit these
-data/*
-!data/products.json
+# Old file storage from before PostgreSQL: never commit customer data
+data/

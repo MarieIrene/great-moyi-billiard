@@ -1,8 +1,6 @@
 import crypto from "crypto";
-import path from "path";
-import { promises as fs } from "fs";
-import { UPLOAD_DIR } from "@/lib/store";
-import { detectImage } from "@/lib/images";
+import { prisma } from "@/lib/prisma";
+import { IMAGE_TYPES, detectImage } from "@/lib/images";
 import { json, requireAdmin } from "@/lib/api";
 
 const MAX_BYTES = 6 * 1024 * 1024;
@@ -20,7 +18,7 @@ export async function POST(request) {
   const ext = detectImage(buf);
   if (!ext) return json({ error: "Use a JPG, PNG or WebP photo" }, 400);
   const name = `${crypto.randomUUID()}.${ext}`;
-  await fs.mkdir(UPLOAD_DIR, { recursive: true });
-  await fs.writeFile(path.join(UPLOAD_DIR, name), buf);
+  // Stored in the database, so photos are backed up with everything else.
+  await prisma.upload.create({ data: { id: name, type: IMAGE_TYPES[ext], data: buf } });
   return json({ url: `/uploads/${name}` }, 201);
 }

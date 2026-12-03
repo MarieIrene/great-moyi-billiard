@@ -1,0 +1,203 @@
+// Database layout for the website and the admin.
+// After changing this file, run: npx prisma migrate dev --name <what-changed>
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ---------- People ----------
+
+model User {
+  id         String    @id @default(uuid())
+  name       String
+  phone      String    @unique // digits only, for example 250788123456
+  email      String?   @unique // lower case; empty means none
+  password   String // scrypt hash, never the password itself
+  sessionKey String // changing it logs the account out on every device
+  blocked    Boolean   @default(false)
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+  orders     Order[]
+  bookings   Booking[]
+}
+
+// ---------- Website content (edited in the admin) ----------
+
+model Product {
+  id          String   @id // readable, for example smart-pooltable
+  seq         Int      @default(autoincrement()) // display order
+  name        String
+  category    String
+  price       Int? // RWF; empty means "price on request"
+  priceMax    Int? // set for a price range
+  stockQty    Int? // empty means stock is not counted
+  image       String   @default("")
+  summary     String   @default("")
+  description String   @default("")
+  sizes       String[]
+  features    String[]
+  featured    Boolean  @default(false)
+  inStock     Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Service {
+  id          String   @id
+  seq         Int      @default(autoincrement())
+  name        String
+  price       Int?
+  icon        String   @default("tool")
+  duration    String   @default("")
+  summary     String   @default("")
+  description String   @default("")
+  active      Boolean  @default(true)
+  atShowroom  Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Faq {
+  id        String   @id
+  seq       Int      @default(autoincrement())
+  question  String
+  answer    String
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Photo {
+  id        String   @id
+  seq       Int      @default(autoincrement()) // newest is shown first
+  image     String
+  caption   String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// Photos uploaded in the admin, served at /uploads/<id>.
+model Upload {
+  id        String   @id // for example 3f2c….jpg
+  type      String
+  data      Bytes
+  createdAt DateTime @default(now())
+}
+
+// One row with every setting from Admin → Settings.
+model Setting {
+  id        Int      @id @default(1)
+  data      Json
+  updatedAt DateTime @updatedAt
+}
+
+// ---------- Orders and bookings ----------
+// "history" is a list of { at, text } updates that the customer can see.
+
+model Order {
+  id            String      @id @default(uuid())
+  ref           String      @unique // for example GMO-ABC234
+  userId        String?
+  user          User?       @relation(fields: [userId], references: [id], onDelete: SetNull)
+  name          String
+  phone         String
+  email         String      @default("")
+  fulfilment    String // delivery or pickup
+  location      String      @default("")
+  note          String      @default("")
+  items         OrderItem[]
+  deliveryFee   Int? // empty until staff set it
+  discount      Int         @default(0)
+  status        String      @default("new")
+  paymentStatus String      @default("unpaid")
+  txId          String      @default("")
+  adminNote     String      @default("")
+  stockTaken    Boolean     @default(false)
+  history       Json        @default("[]")
+  paidAt        DateTime?
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+
+  @@index([createdAt])
+  @@index([userId])
+}
+
+model OrderItem {
+  id        Int    @id @default(autoincrement())
+  orderId   String
+  order     Order  @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  position  Int
+  productId String // kept even if the product is later deleted
+  name      String
+  size      String @default("")
+  qty       Int
+  unitPrice Int? // empty until staff confirm it
+
+  @@unique([orderId, position])
+}
+
+model Booking {
+  id            String    @id @default(uuid())
+  ref           String    @unique // for example GMB-ABC234
+  userId        String?
+  user          User?     @relation(fields: [userId], references: [id], onDelete: SetNull)
+  name          String
+  phone         String
+  email         String    @default("")
+  serviceId     String
+  service       String
+  atShowroom    Boolean   @default(false)
+  location      String    @default("")
+  date          String // YYYY-MM-DD in Kigali
+  time          String // HH:MM
+  note          String    @default("")
+  price         Int?
+  status        String    @default("pending")
+  paymentStatus String    @default("unpaid")
+  txId          String    @default("")
+  technician    String    @default("")
+  adminNote     String    @default("")
+  history       Json      @default("[]")
+  paidAt        DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  @@index([date, time])
+  @@index([userId])
+}
+
+// ---------- Messages and reviews ----------
+
+model Message {
+  id        String   @id @default(uuid())
+  name      String
+  phone     String
+  email     String   @default("")
+  type      String // question or quote
+  design    Json? // the table design, for a quote
+  location  String   @default("")
+  message   String   @default("")
+  status    String   @default("new")
+  note      String   @default("")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Review {
+  id          String   @id @default(uuid())
+  name        String
+  rating      Int
+  text        String
+  productId   String   @default("")
+  productName String   @default("")
+  status      String   @default("pending") // shown only when approved
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([status])
+}

@@ -1,7 +1,7 @@
 # Great Moyi Billiards: website and admin
 
 Online shop, service bookings and staff dashboard for THE GREAT MOYI BILLIARDS LTD.
-Built with Next.js 15 and React 19. 
+Built with Next.js 15, React 19, PostgreSQL and Prisma.
 
 **Colours:** only `#101820` (primary) and `#E5B80B` (secondary), plus white, black shadows and tints mixed from them. They are set at the top of `app/globals.css`, and in `lib/site.js` for the pool table game. Please do not add others. Only the logo and uploaded photos have their own colours.
 
@@ -9,13 +9,22 @@ Built with Next.js 15 and React 19.
 
 ## Run it
 
+You need Node.js 20 or newer and PostgreSQL 14 or newer.
+
+1. Create an empty PostgreSQL database, for example `great_moyi`.
+2. Copy `.env.example` to `.env` (if you do not have a `.env` yet). Fill in `DATABASE_URL` with that database's user, password and name, and the other values.
+3. Run:
+
 ```bash
-npm install
-cp .env.example .env   # only if you do not have a .env yet, then edit it
+npm install            # also prepares the Prisma database client
+npm run db:migrate     # creates the tables
+npm run db:seed        # adds the starting products, services and questions
 npm run dev            # http://localhost:3000
 ```
 
-For production: `npm run build && npm start`
+For production: `npm run db:migrate && npm run build && npm start`
+
+`npm run db:seed` only fills empty tables, so running it again never undoes changes made in the admin. `npm run db:studio` opens Prisma Studio, a simple screen for looking at the tables.
 
 ## Logging in
 
@@ -77,23 +86,32 @@ Bookings work in a similar way. Each start time accepts a limited number of book
 4. In `.env`, set `NEXT_PUBLIC_SITE_URL` to the real domain **before** running `npm run build`.
 5. Use HTTPS. In production, logging in and installing the app do not work over plain HTTP (except on localhost).
 6. Run the site behind a reverse proxy such as Nginx that sets `X-Forwarded-For`. The limits on repeated requests depend on it.
+7. Set up the production database (`npm run db:migrate` and `npm run db:seed`) and its daily backups.
 
-## Data and hosting
+## Database
 
-Everything is stored in `data/` as JSON files, and uploaded photos are in `data/uploads/`.
-To store it somewhere else, set `DATA_DIR` and copy the current `data/` folder there first, because it holds the product list.
+Everything is stored in PostgreSQL, through Prisma: accounts, products, orders, bookings, payments, messages, reviews, settings and uploaded photos. The tables are described in `prisma/schema.prisma`.
 
-- **Back up the data folder every day.** It holds all orders, bookings and customers.
-- Use one server with a permanent disk (a VPS, or a host with a disk), and run **one** copy of the app. Do not use PM2 cluster mode.
-- It will not work on Vercel or other serverless hosts unless you move to a database and online photo storage.
-- Git ignores customer data and uploads. `data/products.json` is in Git, but the live site also changes it, so use a `DATA_DIR` outside the project on the server. Otherwise a deploy could overwrite live prices and stock.
+- **Changing the tables:** edit `prisma/schema.prisma`, then run `npx prisma migrate dev --name what-changed` on a development database. Commit the new folder in `prisma/migrations/`. On the server, `npm run db:migrate` applies it.
+- **Changes that must not clash** (orders, stock, bookings, payments, accounts) run one at a time inside a database transaction. If any check fails, nothing is saved. This stays correct even with several copies of the app running.
+- **Back up the database every day**, for example with `pg_dump`, or turn on daily backups at your database host. It holds all orders, customers and photos.
+- `prisma/products.json` is only the starting product list for `npm run db:seed`. The live prices and stock are in the database, so a deploy never overwrites them.
+- `data/` is the old file storage. Git ignores it, and the app no longer reads it.
+
+## Hosting
+
+The site needs a Node.js host and a PostgreSQL database. A VPS can run both, or you can use a hosted database such as Neon, Supabase or your host's own PostgreSQL. Set `DATABASE_URL` on the host. If the database host gives you a connection-pooling address, use it for `DATABASE_URL`.
+
+Login limits and form limits are kept in the app's memory. With one server they work as expected. With serverless hosting such as Vercel, each copy of the app keeps its own count, so those limits become weaker.
 
 ## Code
 
 | Path | Purpose |
 |---|---|
-| `lib/db.js` | Rules for orders, stock, bookings, payments and content |
-| `lib/store.js` | Reads and writes the JSON files |
+| `lib/db.js` | Rules for orders, stock, bookings, payments and content, saved with Prisma |
+| `lib/prisma.js` | The shared database connection |
+| `prisma/schema.prisma`, `prisma/migrations/` | Database tables and their history |
+| `prisma/seed.mjs`, `prisma/products.json` | Starting products, services and questions |
 | `lib/workflow.js` | Statuses and order totals |
 | `app/billiards.css` | All billiards animations, with a still version for people who turn motion off |
 | `components/BilliardScene.js`, `TableStory.js`, `HeroTable.js` | Page scenes, 3D table and pool game |

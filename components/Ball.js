@@ -15,6 +15,7 @@ export default function Ball({ n = 8, r = 20, onGold = false }) {
           d={`M${-edge} ${-r * 0.5} H${edge} A${r} ${r} 0 0 1 ${edge} ${r * 0.5} H${-edge} A${r} ${r} 0 0 1 ${-edge} ${-r * 0.5}Z`}
         />
       )}
+      {fill === "white" && <circle r={r - 0.5} fill="none" stroke="var(--ball-edge)" strokeWidth="1" />}
       {n === 8 && !onGold && <circle r={r - 0.75} fill="none" stroke="var(--secondary)" strokeWidth="1.5" />}
       {n > 0 && (
         <>

@@ -18,16 +18,16 @@ const DARK = "var(--primary)";
 const DRAWINGS = {
   cues: (
     <g strokeLinecap="round">
-      <path d="M70 205 L320 45" stroke="white" strokeWidth="8" />
+      <path d="M70 205 L320 45" stroke="var(--cue)" strokeWidth="8" />
       <path d="M70 205 L150 154" stroke={GOLD} strokeWidth="13" />
       <path d="M110 215 L350 75" stroke={GOLD} strokeWidth="8" />
-      <path d="M110 215 L187 170" stroke="white" strokeWidth="13" />
+      <path d="M110 215 L187 170" stroke="var(--cue)" strokeWidth="13" />
       <g transform="translate(300 185)"><Ball n={8} r={27} /><Shine r={27} /></g>
     </g>
   ),
   chalk: (
     <g stroke={DARK} strokeWidth="2" strokeLinejoin="round">
-      <path d="M140 95 L200 68 L260 95 L200 124Z" fill="white" />
+      <path d="M140 95 L200 68 L260 95 L200 124Z" fill="var(--gold-light)" />
       <path d="M140 95 L200 124 V190 L140 160Z" fill={GOLD} />
       <path d="M260 95 L200 124 V190 L260 160Z" fill={GOLD} />
       <path d="M260 95 L200 124 V190 L260 160Z" fill="black" fillOpacity="0.18" />
@@ -36,7 +36,7 @@ const DRAWINGS = {
   ),
   lock: (
     <g>
-      <path d="M160 115 V88 a40 40 0 0 1 80 0 V115" fill="none" stroke="white" strokeWidth="15" />
+      <path d="M160 115 V88 a40 40 0 0 1 80 0 V115" fill="none" stroke="var(--faint)" strokeWidth="15" />
       <rect x="138" y="110" width="124" height="92" rx="14" fill={GOLD} />
       <circle cx="200" cy="147" r="12" fill={DARK} /><rect x="195" y="150" width="10" height="28" rx="4" fill={DARK} />
     </g>
@@ -54,7 +54,7 @@ const DRAWINGS = {
       <rect x="85" y="85" width="120" height="115" rx="14" fill={DARK} stroke={GOLD} strokeWidth="3" />
       <rect x="103" y="103" width="84" height="44" rx="6" fill={GOLD} />
       {[0, 1, 2].map((n) => <circle key={n} cx={120 + n * 25} cy="172" r="7" fill="white" />)}
-      <rect x="235" y="50" width="76" height="150" rx="14" fill="white" />
+      <rect x="235" y="50" width="76" height="150" rx="14" fill={GOLD} />
       <rect x="243" y="64" width="60" height="118" rx="5" fill={DARK} />
       <path d="M258 122 l11 12 22 -25" fill="none" stroke={GOLD} strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
       <path d="M205 62 a28 28 0 0 0 -40 0 M195 72 a14 14 0 0 0 -20 0" fill="none" stroke={GOLD} strokeWidth="5" strokeLinecap="round" />

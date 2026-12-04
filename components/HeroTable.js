@@ -1,7 +1,7 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { FiPause, FiPlay, FiRefreshCw } from "react-icons/fi";
-import { PRIMARY, SECONDARY } from "@/lib/site";
+import { CHAMPAGNE, GOLD_DARK, GOLD_LIGHT, PRIMARY, SECONDARY } from "@/lib/site";
 
 // A small playable pool table. It plays by itself until the visitor takes over.
 // Everything is measured in table units (1000 × 560) and scaled to the screen,
@@ -169,8 +169,14 @@ function drawBall(c, b) {
 
 function drawTable(c, logo) {
   c.clearRect(0, 0, W, H);
-  c.fillStyle = PRIMARY;
-  c.strokeStyle = SECONDARY;
+  // Gold rails, like the logo's metal finish
+  const rail = c.createLinearGradient(0, 0, W, H);
+  rail.addColorStop(0, GOLD_LIGHT);
+  rail.addColorStop(0.35, CHAMPAGNE);
+  rail.addColorStop(0.7, SECONDARY);
+  rail.addColorStop(1, GOLD_DARK);
+  c.fillStyle = rail;
+  c.strokeStyle = GOLD_DARK;
   c.lineWidth = 5;
   c.beginPath();
   c.roundRect(3, 3, W - 6, H - 6, 34);
@@ -203,11 +209,11 @@ function drawTable(c, logo) {
   }
   c.globalAlpha = 1;
   for (const x of [160, 273, 387, 613, 727, 840]) {
-    circle(c, x, 19, 4.5, SECONDARY);
-    circle(c, x, H - 19, 4.5, SECONDARY);
+    circle(c, x, 19, 4.5, PRIMARY);
+    circle(c, x, H - 19, 4.5, PRIMARY);
   }
   for (const [x, y] of POCKETS) {
-    circle(c, x, y, POCKET_R, SECONDARY);
+    circle(c, x, y, POCKET_R, GOLD_DARK);
     circle(c, x, y, POCKET_R - 3, "black");
   }
 }
@@ -372,7 +378,7 @@ export default function HeroTable() {
     game.current = newGame();
     const logo = new Image();
     logo.onload = () => draw();
-    logo.src = "/logo.webp";
+    logo.src = "/logo-on-dark.webp"; // the gold-and-white version reads best on the dark cloth
     logoRef.current = logo;
     setDemo(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
@@ -534,9 +540,10 @@ export default function HeroTable() {
       <div className="lamp" aria-hidden="true">
         <span className="lamp-light" />
         <svg viewBox="0 0 300 84">
+          <defs><linearGradient id="lamp-gold" x1="0" x2="1"><stop offset="0" stopColor="var(--gold-dark)" /><stop offset="0.5" stopColor="var(--gold-light)" /><stop offset="1" stopColor="var(--gold-dark)" /></linearGradient></defs>
           <path d="M75 -90 V36 M225 -90 V36" stroke="var(--secondary)" strokeWidth="2" />
-          <path d="M34 36 H266 L292 76 H8Z" fill="var(--secondary)" />
-          <path d="M8 76 H292 V82 H8Z" fill="white" />
+          <path d="M34 36 H266 L292 76 H8Z" fill="url(#lamp-gold)" />
+          <path d="M8 76 H292 V82 H8Z" fill="var(--gold-dark)" />
         </svg>
       </div>
       <canvas

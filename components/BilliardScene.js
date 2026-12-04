@@ -17,7 +17,7 @@ function Rolling({ x, y = 130, n, className = "", style }) {
 
 const Cue = () => (
   <g className="scene-cue" strokeLinecap="round">
-    <line x1="-190" y1="130" x2="84" y2="130" stroke="white" strokeWidth="6" />
+    <line x1="-190" y1="130" x2="84" y2="130" stroke="var(--cue)" strokeWidth="6" />
     <line x1="-190" y1="130" x2="-40" y2="130" stroke="var(--secondary)" strokeWidth="10" />
   </g>
 );
@@ -35,7 +35,7 @@ const SCENES = {
   pot: (
     <>
       <clipPath id="above-table"><rect x="-50" y="-100" width="600" height="250" /></clipPath>
-      <ellipse cx="400" cy="150" rx="33" ry="8" fill="black" stroke="var(--secondary)" strokeWidth="2.5" />
+      <ellipse cx="400" cy="150" rx="33" ry="8" fill="var(--primary)" stroke="var(--secondary)" strokeWidth="2.5" />
       <Cue />
       <Rolling x={110} n={0} className="pot-white" />
       <g clipPath="url(#above-table)"><Rolling x={270} n={8} className="pot-eight" /></g>
@@ -56,14 +56,14 @@ const SCENES = {
       <Rolling x={120} n={0} className="rack-white" />
       <Rolling x={345} n={8} className="chalk-eight" />
       <g strokeLinecap="round">
-        <line x1="235" y1="150" x2="235" y2="52" stroke="white" strokeWidth="8" />
+        <line x1="235" y1="150" x2="235" y2="52" stroke="var(--cue)" strokeWidth="8" />
         <line x1="235" y1="150" x2="235" y2="112" stroke="var(--secondary)" strokeWidth="12" />
       </g>
       {[-30, -18, 18, 30].map((x, i) => <circle key={x} className="dust" cx={235 + x} cy={58 + (i % 2) * 8} r="2.5" fill="var(--secondary)" />)}
       <g transform="translate(235 38)">
         <g className="chalk-cube">
           <rect x="-17" y="-14" width="34" height="29" rx="4" fill="var(--secondary)" />
-          <rect x="-17" y="-14" width="34" height="8" rx="4" fill="white" />
+          <rect x="-17" y="-14" width="34" height="8" rx="4" fill="var(--gold-light)" />
         </g>
       </g>
     </>

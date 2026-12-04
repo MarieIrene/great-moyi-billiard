@@ -3,17 +3,15 @@ import { useEffect, useRef, useState } from "react";
 import { FiDownload, FiX } from "react-icons/fi";
 import { LogoImage } from "./Logo";
 
-// A browser may offer its install prompt before React starts, so a small script
-// in the page keeps it ready for our own install button.
-const KEEP_PROMPT = `addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.moyiInstall=e;dispatchEvent(new Event("moyi-install"))});addEventListener("appinstalled",function(){window.moyiInstall=null;window.moyiInstalled=true;dispatchEvent(new Event("moyi-install"))})`;
-
+// Registers the service worker. The script that keeps the browser's install
+// prompt ready is in lib/pwa.js, added by the root layout.
 export function PwaSetup() {
   useEffect(() => {
     navigator.serviceWorker?.register("/sw.js").catch(() => {
       // Not available here (for example plain HTTP): the website still works normally.
     });
   }, []);
-  return <script dangerouslySetInnerHTML={{ __html: KEEP_PROMPT }} />;
+  return null;
 }
 
 function useInstall() {

@@ -32,18 +32,18 @@ const LAYERS = [
   <>
     {range(27).map((i) => (
       <Slice key={`leg${i}`} z={-22 + i * 0.82}>
-        {LEGS.map(([x, y]) => <rect key={`${x}-${y}`} x={x} y={y} width="8" height="8" fill={i < 3 ? "var(--secondary)" : "var(--raised-2)"} />)}
+        {LEGS.map(([x, y]) => <rect key={`${x}-${y}`} x={x} y={y} width="8" height="8" fill={i < 3 ? "var(--secondary)" : "var(--wood-2)"} />)}
       </Slice>
     ))}
     {range(8).map((i) => (
       <Slice key={`frame${i}`} z={i}>
-        <rect x="2" y="2" width="96" height="52" rx="3" fill={i === 7 ? "var(--raised-2)" : "var(--raised)"} stroke="var(--secondary)" strokeWidth={i === 0 || i === 7 ? 0.7 : 0.2} />
+        <rect x="2" y="2" width="96" height="52" rx="3" fill={i === 7 ? "var(--wood-2)" : "var(--wood)"} stroke="var(--secondary)" strokeWidth={i === 0 || i === 7 ? 0.7 : 0.2} />
       </Slice>
     ))}
   </>,
   <>
     {range(3).map((i) => (
-      <Slice key={i} z={8 + i * 0.5}><rect x="4" y="4" width="92" height="48" rx="1" fill={i === 2 ? "white" : "var(--on-dark)"} /></Slice>
+      <Slice key={i} z={8 + i * 0.5}><rect x="4" y="4" width="92" height="48" rx="1" fill={i === 2 ? "white" : "var(--ball-edge)"} /></Slice>
     ))}
   </>,
   <Slice key="cloth" z={10}>

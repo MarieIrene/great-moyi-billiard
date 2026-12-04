@@ -1,6 +1,10 @@
+import { fileURLToPath } from "url";
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  // This folder is the project, even if other lock files exist higher up on the computer.
+  turbopack: { root: fileURLToPath(new URL(".", import.meta.url)) },
   poweredByHeader: false,
   async headers() {
     return [

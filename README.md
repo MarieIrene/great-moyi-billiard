@@ -3,9 +3,9 @@
 Online shop, service bookings and staff dashboard for THE GREAT MOYI BILLIARDS LTD.
 Built with Next.js 15, React 19, PostgreSQL and Prisma.
 
-**Colours:** only `#101820` (primary) and `#E5B80B` (secondary), plus white, black shadows and tints mixed from them. They are set at the top of `app/globals.css`, and in `lib/site.js` for the pool table game. Please do not add others. Only the logo and uploaded photos have their own colours.
+**Colours** (taken from the logo's gold finish): white `#FFFFFF` is the main background and `#F8F6F1` the soft one. Text is dark gray `#202020`. Gold `#E1A63E` is for buttons, headings, icons, borders and highlights, with champagne `#F1C053`, dark gold `#C98A2B` and light gold `#F9D271` for gradients. Small gold text uses the deeper `#8A5A12`, so it stays readable. They are set at the top of `app/globals.css`, and in `lib/site.js` for the pool table game and the offline page. The pool table drawings keep a charcoal body. Only the logo and uploaded photos have other colours.
 
-**Logo:** `public/logo.webp` (website) and `public/logo.png` have a transparent background, so place them on the primary colour. The browser icon and sharing image are in `app/`.
+**Logo:** `public/logo.webp` (website) and `public/logo.png` are made for white and light backgrounds. `public/logo-on-dark.webp` is for dark areas, such as the pool table cloth. The browser icon and sharing image are in `app/`.
 
 ## Run it
 
@@ -19,7 +19,7 @@ You need Node.js 20 or newer and PostgreSQL 14 or newer.
 npm install            # also prepares the Prisma database client
 npm run db:migrate     # creates the tables
 npm run db:seed        # adds the starting products, services and questions
-npm run dev            # http://localhost:3000
+npm run dev            # http://localhost:3000 (pages are prepared the first time they open, so the first click on each page is slower)
 ```
 
 For production: `npm run db:migrate && npm run build && npm start`

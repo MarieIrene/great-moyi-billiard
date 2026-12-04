@@ -1,6 +1,6 @@
 // Lets the website be installed as an app and shows a helpful page without internet.
 // Pages are never saved, so prices stay current and account details stay private.
-const CACHE = "moyi-offline-v1";
+const CACHE = "moyi-offline-v2";
 const OFFLINE = "/offline";
 const LOGO = "/logo.webp";
 

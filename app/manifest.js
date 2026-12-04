@@ -1,4 +1,4 @@
-import { PRIMARY, site } from "@/lib/site";
+import { PAPER, site } from "@/lib/site";
 
 export default function manifest() {
   const icon = (src, sizes, purpose = "any") => ({ src: `/icons/${src}`, sizes, type: "image/png", purpose });
@@ -11,8 +11,8 @@ export default function manifest() {
     start_url: "/",
     scope: "/",
     display: "standalone",
-    background_color: PRIMARY,
-    theme_color: PRIMARY,
+    background_color: PAPER,
+    theme_color: PAPER,
     categories: ["shopping", "sports"],
     icons: [icon("icon-192.png", "192x192"), icon("icon-512.png", "512x512"), icon("maskable-512.png", "512x512", "maskable")],
     shortcuts: [

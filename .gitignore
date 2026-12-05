@@ -5,3 +5,5 @@ node_modules
 
 # Old file storage from before PostgreSQL: never commit customer data
 data/
+.vercel
+.env*

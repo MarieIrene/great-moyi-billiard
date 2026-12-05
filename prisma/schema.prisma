@@ -8,22 +8,41 @@ generator client {
 datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
+  // Migrations use a direct connection (on Neon the main address goes through a pooler).
+  directUrl = env("DATABASE_URL_UNPOOLED")
 }
 
 // ---------- People ----------
 
 model User {
-  id         String    @id @default(uuid())
-  name       String
-  phone      String    @unique // digits only, for example 250788123456
-  email      String?   @unique // lower case; empty means none
-  password   String // scrypt hash, never the password itself
-  sessionKey String // changing it logs the account out on every device
-  blocked    Boolean   @default(false)
-  createdAt  DateTime  @default(now())
-  updatedAt  DateTime  @updatedAt
-  orders     Order[]
-  bookings   Booking[]
+  id           String          @id @default(uuid())
+  name         String // first and last name together, used on orders and in the admin
+  firstName    String          @default("")
+  lastName     String          @default("")
+  phone        String          @unique // digits only, for example 250788123456
+  email        String?         @unique // lower case; empty means none
+  password     String // scrypt hash, never the password itself
+  sessionKey   String // changing it logs the account out on every device
+  blocked      Boolean         @default(false)
+  resetAskedAt DateTime? // the customer asked for a new password and is waiting for staff
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+  orders       Order[]
+  bookings     Booking[]
+  resets       PasswordReset[]
+}
+
+// One-time links for choosing a new password. Only a hash of the link is kept.
+model PasswordReset {
+  id        String    @id @default(uuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([userId])
 }
 
 // ---------- Website content (edited in the admin) ----------

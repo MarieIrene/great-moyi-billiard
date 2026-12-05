@@ -2,69 +2,93 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { FiMenu, FiShoppingCart, FiUser, FiX } from "react-icons/fi";
+import { FiCalendar, FiHome, FiMenu, FiPhone, FiShoppingBag, FiShoppingCart, FiTool, FiUser } from "react-icons/fi";
 import { InstallButton } from "./InstallApp";
 import Logo from "./Logo";
 import ScrollBall from "./ScrollBall";
+import SideDrawer from "./SideDrawer";
 import { useCart, useSettings, useUser } from "./Providers";
+import { LanguageSwitch, ThemeToggle, useT } from "./Prefs";
 import { telLink } from "@/lib/site";
 
 const NAV = [
-  { href: "/products", label: "Shop" },
-  { href: "/services", label: "Services" },
-  { href: "/customize", label: "Design a table" },
-  { href: "/track", label: "Track" },
-  { href: "/contact", label: "Contact" },
+  { href: "/products", label: "Shop", icon: FiShoppingBag },
+  { href: "/services", label: "Services", icon: FiTool },
+  { href: "/contact", label: "Contact", icon: FiPhone },
 ];
 
 export default function Header() {
+  const t = useT();
   const [menu, setMenu] = useState(false);
   const pathname = usePathname();
   const settings = useSettings();
   const cart = useCart();
   const user = useUser();
   const account =
-    user?.role === "admin" ? { href: "/admin", label: "Dashboard" }
-    : user ? { href: "/account", label: user.name.split(" ")[0], title: "My account" }
-    : { href: "/login", label: "Log in" };
+    user?.role === "admin" ? { href: "/admin", label: t("Dashboard") }
+    : user ? { href: "/account", label: user.firstName || user.name.split(" ")[0], title: t("My dashboard") }
+    : { href: "/login", label: t("Log in") };
 
   useEffect(() => setMenu(false), [pathname]);
 
   return (
-    <header className="header" onKeyDown={(e) => e.key === "Escape" && setMenu(false)}>
+    <header className="header">
       <div className="topbar">
         <div className="container topbar-inner">
-          <span>{settings.announcement || settings.hours}</span>
+          <span>{t(settings.announcement || settings.hours)}</span>
           <span className="topbar-side">
-            {settings.announcement && settings.hours}
+            {settings.announcement && t(settings.hours)}
             {settings.phone && <a href={telLink(settings.phone)}>{settings.phone}</a>}
           </span>
         </div>
       </div>
       <div className="container header-inner">
         <Logo />
-        <nav id="main-nav" className={`nav ${menu ? "nav-open" : ""}`} aria-label="Main">
+        <nav className="nav" aria-label={t("Main")}>
+          <Link href="/" aria-current={pathname === "/" ? "page" : undefined}>{t("Home")}</Link>
           {NAV.map((n) => (
             <Link key={n.href} href={n.href} aria-current={pathname.startsWith(n.href) ? "page" : undefined}>
-              {n.label}
+              {t(n.label)}
             </Link>
           ))}
-          <Link href="/book" className="btn btn-gold btn-sm">Book a service</Link>
-          <InstallButton className="btn btn-line nav-install" />
+          <Link href="/book" className="btn btn-gold btn-sm">{t("Book a service")}</Link>
         </nav>
         <div className="header-tools">
+          <div className="prefs"><LanguageSwitch /><ThemeToggle /></div>
           <Link href={account.href} className="btn btn-line btn-sm account-btn" title={account.title}>
-            <FiUser aria-hidden="true" /> {account.title && <span className="sr-only">My account: </span>}<span className="account-name">{account.label}</span>
+            <FiUser aria-hidden="true" /> {account.title && <span className="sr-only">{account.title}: </span>}<span className="account-name">{account.label}</span>
           </Link>
-          <button className="tool-btn" onClick={() => cart.setOpen(true)} aria-label={`Open cart, ${cart.count} ${cart.count === 1 ? "item" : "items"}`}>
+          <button className="tool-btn" onClick={() => cart.setOpen(true)} aria-label={t("Open cart, {n} items", { n: cart.count })}>
             <FiShoppingCart />
             {cart.count > 0 && <span className="cart-count">{cart.count}</span>}
           </button>
-          <button className="tool-btn menu-btn" onClick={() => setMenu(!menu)} aria-expanded={menu} aria-controls="main-nav" aria-label={menu ? "Close menu" : "Open menu"}>
-            {menu ? <FiX /> : <FiMenu />}
+          <button className="tool-btn menu-btn" onClick={() => setMenu(true)} aria-haspopup="dialog" aria-expanded={menu} aria-label={t("Open menu")}>
+            <FiMenu />
           </button>
         </div>
       </div>
+      <SideDrawer open={menu} onClose={() => setMenu(false)} label={t("Menu")} head={<Logo />}>
+        <nav className="side-nav" aria-label={t("Main")}>
+          {[{ href: "/", label: "Home", icon: FiHome }, ...NAV].map(({ href, label, icon: Icon }) => {
+            const current = href === "/" ? pathname === "/" : pathname.startsWith(href);
+            return (
+              <Link key={href} href={href} aria-current={current ? "page" : undefined}>
+                <Icon aria-hidden="true" /> {t(label)}
+              </Link>
+            );
+          })}
+        </nav>
+        <div className="side-actions">
+          <Link href="/book" className="btn btn-gold"><FiCalendar aria-hidden="true" /> {t("Book a service")}</Link>
+          <Link href={account.href} className="btn btn-line"><FiUser aria-hidden="true" /> {user ? account.title || account.label : t("Log in")}</Link>
+          <InstallButton className="btn btn-line" />
+        </div>
+        <div className="side-foot">
+          <div className="side-pref"><span>{t("Language")}</span><LanguageSwitch /></div>
+          <div className="side-pref"><span>{t("Light or dark")}</span><ThemeToggle /></div>
+          {settings.phone && <a className="side-phone" href={telLink(settings.phone)}><FiPhone aria-hidden="true" /> {settings.phone}</a>}
+        </div>
+      </SideDrawer>
       <ScrollBall />
     </header>
   );

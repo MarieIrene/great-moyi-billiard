@@ -4,9 +4,11 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
   FiCalendar, FiCreditCard, FiExternalLink, FiGrid, FiHelpCircle, FiImage, FiLogOut, FiMail, FiMenu,
-  FiPackage, FiSettings, FiShoppingCart, FiStar, FiTool, FiUsers, FiX,
+  FiPackage, FiSettings, FiShoppingCart, FiStar, FiTool, FiUsers,
 } from "react-icons/fi";
 import Logo from "../Logo";
+import { ThemeToggle } from "../Prefs";
+import SideDrawer from "../SideDrawer";
 import { logout } from "@/lib/client";
 
 const GROUPS = [
@@ -16,7 +18,7 @@ const GROUPS = [
     ["/admin/bookings", "Bookings", FiCalendar, "bookings"],
     ["/admin/payments", "Payments", FiCreditCard],
     ["/admin/messages", "Messages", FiMail, "messages"],
-    ["/admin/customers", "Customers", FiUsers],
+    ["/admin/customers", "Customers", FiUsers, "customers"],
   ]],
   ["Website", [
     ["/admin/products", "Products", FiPackage],
@@ -43,33 +45,41 @@ export default function AdminShell({ counts, children }) {
 
   const isActive = (href) => (href === "/admin" ? pathname === href : pathname.startsWith(href));
 
+  const links = (
+    <>
+      {GROUPS.map(([title, group]) => (
+        <div key={title}>
+          <p>{title}</p>
+          {group.map(([href, label, Icon, count]) => (
+            <Link key={href} href={href} aria-current={isActive(href) ? "page" : undefined}>
+              <Icon /> {label}
+              {counts[count] > 0 && <span className="count" aria-label={`${counts[count]} waiting`}>{counts[count]}</span>}
+            </Link>
+          ))}
+        </div>
+      ))}
+      <div className="side-foot">
+        <div className="side-theme"><span>Light or dark</span><ThemeToggle /></div>
+        <Link href="/" target="_blank"><FiExternalLink /> View website</Link>
+        <button onClick={() => logout("/login")}><FiLogOut /> Log out</button>
+      </div>
+    </>
+  );
+
   return (
     <div className="admin">
       <aside className="side no-print">
         <div className="side-head">
           <Logo href="/admin" />
-          <button className="menu-toggle" onClick={() => setMenu(!menu)} aria-expanded={menu} aria-controls="admin-nav" aria-label={menu ? "Close menu" : "Open menu"}>
-            {menu ? <FiX /> : <FiMenu />}
+          <button className="menu-toggle" onClick={() => setMenu(true)} aria-haspopup="dialog" aria-expanded={menu} aria-label="Open menu">
+            <FiMenu />
           </button>
         </div>
-        <nav id="admin-nav" className={menu ? "open" : ""} aria-label="Admin">
-          {GROUPS.map(([title, links]) => (
-            <div key={title}>
-              <p>{title}</p>
-              {links.map(([href, label, Icon, count]) => (
-                <Link key={href} href={href} aria-current={isActive(href) ? "page" : undefined}>
-                  <Icon /> {label}
-                  {counts[count] > 0 && <span className="count" aria-label={`${counts[count]} waiting`}>{counts[count]}</span>}
-                </Link>
-              ))}
-            </div>
-          ))}
-          <div className="side-foot">
-            <Link href="/" target="_blank"><FiExternalLink /> View website</Link>
-            <button onClick={() => logout("/login")}><FiLogOut /> Log out</button>
-          </div>
-        </nav>
+        <nav className="side-links" aria-label="Admin">{links}</nav>
       </aside>
+      <SideDrawer open={menu} onClose={() => setMenu(false)} label="Admin menu" head={<Logo href="/admin" />}>
+        <div className="side side-in-drawer"><nav aria-label="Admin">{links}</nav></div>
+      </SideDrawer>
       <main className="admin-main">{children}</main>
     </div>
   );

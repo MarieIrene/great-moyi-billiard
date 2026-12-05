@@ -1,10 +1,8 @@
 import Link from "next/link";
 import { FiCalendar, FiMapPin } from "react-icons/fi";
 import BookingForm from "@/components/BookingForm";
-import LoginPrompt from "@/components/LoginPrompt";
 import PageHead from "@/components/PageHead";
 import TrackClient from "@/components/TrackClient";
-import { getViewer } from "@/lib/accounts";
 import { getServices, getSettings } from "@/lib/db";
 import { kigaliDate } from "@/lib/format";
 import { getT } from "@/lib/i18n-server";
@@ -19,17 +17,17 @@ export async function generateMetadata({ searchParams }) {
 }
 
 // Booking and tracking live together: one tab to book a visit, one to follow
-// an order or booking with its reference.
+// an order or booking with its reference. Anyone can book, with or without an account.
 export default async function BookPage({ searchParams }) {
-  const [sp, all, settings, viewer, t] = await Promise.all([searchParams, getServices(), getSettings(), getViewer(), getT()]);
+  const [sp, all, settings, t] = await Promise.all([searchParams, getServices(), getSettings(), getT()]);
   const tracking = sp.tab === "track";
   const services = all.filter((s) => s.active);
   const chosen = services.find((s) => s.id === sp.service);
   const ref = /^GM[OB]-[A-Z0-9]{6}$/.test(sp.ref || "") ? sp.ref : "";
   return (
     <>
-      <PageHead title={tracking ? t("Track an order or booking") : t("Book a service")} scene={tracking ? "break" : "pot"}>
-        {tracking ? t("See where things stand, pay once it is confirmed, or cancel.") : t("Send your request in three steps. Our team will contact you to confirm it.")}
+      <PageHead title={tracking ? t("Track an order or booking") : t("Book a service")} scene={tracking ? "break" : "pot"} compact>
+        {tracking ? t("See where things stand, pay, or cancel.") : t("Send your request in three steps. Our team will contact you to confirm it.")}
       </PageHead>
       <section className="section-tight container">
         <nav className="book-tabs" aria-label={t("Bookings")}>
@@ -38,10 +36,6 @@ export default async function BookPage({ searchParams }) {
         </nav>
         {tracking ? (
           <TrackClient key={ref} initialRef={ref} isNew={sp.new === "1"} />
-        ) : settings.requireLogin && !viewer ? (
-          <LoginPrompt title={chosen ? t("Log in to book: {name}", { name: chosen.name }) : t("Log in to book")} next={chosen ? `/book?service=${chosen.id}` : "/book"}>
-            {t("Your account lets you follow your booking and change your plans. It is free and takes less than a minute.")}
-          </LoginPrompt>
         ) : (
           <BookingForm key={chosen?.id || ""} services={services} initialService={chosen?.id || ""} today={kigaliDate()} lastDay={kigaliDate(settings.bookingWindowDays)} />
         )}

@@ -34,7 +34,7 @@ function BookingPanel({ booking, onClose }) {
     `Hello ${saved.name}, an update on your Great Moyi Billiards booking ${saved.ref} (${saved.service}): ${labelOf(BOOKING_STATUSES, saved.status, "customer")}.` +
     (["pending", "confirmed"].includes(saved.status) ? ` Date: ${formatDay(saved.date)} at ${saved.time}.` : "") +
     (saved.price && saved.status !== "cancelled" ? ` Price: ${formatRWF(saved.price)}.` : "") +
-    (typeof window === "undefined" ? "" : ` See it here: ${window.location.origin}/track?ref=${saved.ref}`);
+    (typeof window === "undefined" ? "" : ` See it here: ${window.location.origin}/book?tab=track&ref=${saved.ref}`);
 
   return (
     <Panel title={`Booking ${saved.ref}`} onClose={onClose}>

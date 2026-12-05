@@ -51,7 +51,7 @@ function OrderPanel({ order, onClose }) {
   const update =
     `Hello ${saved.name}, an update on your Great Moyi Billiards order ${saved.ref}: ${labelOf(ORDER_STATUSES, saved.status, "customer")}.` +
     (totals.final && saved.status !== "cancelled" ? ` Total: ${formatRWF(totals.total)}.` : "") +
-    (typeof window === "undefined" ? "" : ` See it here: ${window.location.origin}/track?ref=${saved.ref}`);
+    (typeof window === "undefined" ? "" : ` See it here: ${window.location.origin}/book?tab=track&ref=${saved.ref}`);
 
   return (
     <Panel title={`Order ${saved.ref}`} onClose={onClose}>

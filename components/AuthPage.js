@@ -54,7 +54,7 @@ export default async function AuthPage({ mode, searchParams }) {
   const isNew = mode === "register";
   return (
     <AuthShell
-      title={isNew ? t("Create your account") : t("Welcome back")}
+      title={isNew ? t("Create your account") : t("Log in")}
       intro={isNew ? t("It is free and takes less than a minute.") : t("Log in to follow your orders, bookings and payments.")}
     >
       <AuthForm key={mode} mode={mode} next={next} />

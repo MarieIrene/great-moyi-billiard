@@ -15,7 +15,7 @@ export async function generateMetadata() {
 
 // The first page a customer sees: what needs doing, what is happening, and quick links.
 export default async function AccountPage() {
-  const [{ user, name, firstName, records, orders, bookings, isOpen, toPay }, t, lang] = await Promise.all([loadAccount(), getT(), getLang()]);
+  const [{ user, name, records, orders, bookings, isOpen, toPay }, t, lang] = await Promise.all([loadAccount(), getT(), getLang()]);
   const openOrders = orders.filter(isOpen);
   const nextBookings = bookings.filter(isOpen);
   const done = records.filter((r) => r.status === "completed").length;
@@ -31,14 +31,12 @@ export default async function AccountPage() {
     ...waiting.map((r) => [r, t("We are checking your payment"), t("View")]),
   ];
   const next = nextBookings.filter((b) => b.date).sort((a, b) => `${a.date}${a.time}`.localeCompare(`${b.date}${b.time}`))[0];
-  const today = new Intl.DateTimeFormat(lang === "rw" ? "rw-RW" : "en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "Africa/Kigali" }).format(new Date());
 
   return (
     <div className="acc-page">
       <div className="acc-hello">
         <div>
-          <p className="acc-date">{today}</p>
-          <h1>{t("Hello, {name}", { name: firstName })}</h1>
+          <h1>{t("My dashboard")}</h1>
           <p>{t("Here is everything happening in your account.")}</p>
         </div>
         <div className="actions">
@@ -114,7 +112,7 @@ export default async function AccountPage() {
           <section className="acc-card">
             <div className="acc-card-head">
               <h2>{t("My details")}</h2>
-              <Link href="/account/settings" className="link"><FiSettings aria-hidden="true" /> {t("Edit")}</Link>
+              <Link href="/account/profile" className="link"><FiSettings aria-hidden="true" /> {t("Edit")}</Link>
             </div>
             <ul className="acc-facts">
               <li><FiUser aria-hidden="true" /> {name}</li>

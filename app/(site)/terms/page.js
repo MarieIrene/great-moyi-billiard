@@ -18,7 +18,7 @@ export default async function TermsPage() {
         <h2>{t("Orders")}</h2>
         <p>Sending an order is a request to buy. It is accepted when our team confirms the stock, the full price and the delivery. You pay nothing before that, and you can cancel online until we confirm it.</p>
         <h2>{t("Prices and payment")}</h2>
-        <p>Prices are in Rwandan francs. If a product shows a price range or “Price on request”, our team confirms the exact price. Please pay only with the details shown on your order or booking page or given by our team. We never ask for your MoMo PIN.</p>
+        <p>Prices are in Rwandan francs. If a product shows a price range or no price yet, our team confirms the exact price. Please pay only with the details shown on your order or booking page or given by our team. We never ask for your MoMo PIN.</p>
         <h2>{t("Delivery and installation")}</h2>
         <p>Delivery and installation are free in our service areas. For other places, we tell you the cost before you pay.</p>
         <h2>{t("Bookings")}</h2>

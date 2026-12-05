@@ -140,7 +140,7 @@ const PRODUCT_FIELDS = [
   { key: "name", label: "Name", required: true, maxLength: 120 },
   { key: "category", label: "Category", type: "select", options: categories, initial: "tables" },
   { key: "image", type: "image" },
-  { key: "price", label: "Price in RWF (leave empty for “Price on request”)", type: "number" },
+  { key: "price", label: "Price in RWF (leave empty until you know it: no price is shown)", type: "number" },
   { key: "priceMax", label: "Highest price (only for a price range)", type: "number" },
   { key: "stockQty", label: "Quantity in stock (leave empty if you do not count it)", type: "number" },
   { key: "summary", label: "Short summary", maxLength: 200 },
@@ -158,7 +158,7 @@ export const ProductsManager = ({ items }) => (
     row={(p) => ({
       media: <ProductArt product={p} />,
       name: p.name,
-      detail: priceLabel(p),
+      detail: priceLabel(p) || "No price yet",
       tags: [p.featured && "Home page", p.stockQty != null && `${p.stockQty} in stock`, !isAvailable(p) && "Out of stock"],
     })}
   />

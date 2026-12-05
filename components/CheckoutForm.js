@@ -99,7 +99,7 @@ export default function CheckoutForm({ products }) {
             <li key={`${item.id}-${item.size}`}>
               <div>
                 <b>{product?.name || item.name}</b>
-                <span className="small muted">{[item.size, product && priceLabel(product, t)].filter(Boolean).join(" · ")}</span>
+                <span className="small muted">{[item.size, product && priceLabel(product)].filter(Boolean).join(" · ")}</span>
                 {!ok && <span className="form-error">{t("No longer available. Please remove it.")}</span>}
               </div>
               <div className="cart-line-tools">

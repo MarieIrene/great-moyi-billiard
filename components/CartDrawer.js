@@ -56,7 +56,7 @@ export default function CartDrawer() {
                   <div className="cart-thumb"><ProductArt product={i} /></div>
                   <div>
                     <Link href={`/products/${i.id}`} onClick={() => setOpen(false)}><b>{i.name}</b></Link>
-                    <p className="small muted">{[i.size, priceLabel(i, t)].filter(Boolean).join(" · ")}</p>
+                    <p className="small muted">{[i.size, priceLabel(i)].filter(Boolean).join(" · ")}</p>
                     <div className="cart-line-tools">
                       <Quantity value={i.qty} onChange={(q) => setQty(i, q)} label={t("Quantity of {name}", { name: i.name })} />
                       <button className="text-btn" onClick={() => setQty(i, 0)}>{t("Remove")}</button>

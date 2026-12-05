@@ -14,7 +14,7 @@ export async function generateMetadata({ params }) {
   const { id } = await params;
   const [product, t] = await Promise.all([getProduct(id), getT()]);
   if (!product) return { title: t("Product not found") };
-  return { title: product.name, description: `${product.summary} ${priceLabel(product, t)}.` };
+  return { title: product.name, description: [product.summary, priceLabel(product)].filter(Boolean).join(" ") };
 }
 
 export default async function ProductPage({ params }) {
@@ -36,7 +36,7 @@ export default async function ProductPage({ params }) {
         <div className="product-visual product-visual-lg"><ProductArt product={product} /></div>
         <div>
           <h1>{product.name}</h1>
-          <p className={product.price == null ? "price price-lg price-ask" : "price price-lg"}>{priceLabel(product, t)}</p>
+          {priceLabel(product) && <p className="price price-lg">{priceLabel(product)}</p>}
           <p className={available ? "stock" : "stock stock-out"}>
             {available ? t("Available. We confirm stock when you order.") : t("Out of stock. Ask us when it is coming back.")}
           </p>

@@ -4,6 +4,8 @@ import "./globals.css";
 import "./billiards.css";
 import { PwaSetup } from "@/components/InstallApp";
 import NavProgress from "@/components/NavProgress";
+import PrefsProvider from "@/components/Prefs";
+import { getLang, getTheme } from "@/lib/i18n-server";
 import { KEEP_PROMPT } from "@/lib/pwa";
 import { PAPER, site } from "@/lib/site";
 
@@ -20,16 +22,19 @@ export const metadata = {
   openGraph: { title: site.name, description: site.description, type: "website", locale: "en_RW", siteName: site.shortName },
 };
 
-export const viewport = { themeColor: PAPER };
+export async function generateViewport() {
+  return { themeColor: (await getTheme()) === "dark" ? "#121110" : PAPER };
+}
 
-export default function RootLayout({ children }) {
+export default async function RootLayout({ children }) {
+  const [lang, theme] = await Promise.all([getLang(), getTheme()]);
   return (
-    <html lang="en" className={archivo.variable} data-scroll-behavior="smooth">
+    <html lang={lang} data-theme={theme} className={archivo.variable} data-scroll-behavior="smooth">
       <body>
         <Script id="keep-install-prompt" strategy="beforeInteractive">{KEEP_PROMPT}</Script>
         <PwaSetup />
         <NavProgress />
-        {children}
+        <PrefsProvider lang={lang}>{children}</PrefsProvider>
       </body>
     </html>
   );

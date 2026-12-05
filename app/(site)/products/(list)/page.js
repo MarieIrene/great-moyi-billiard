@@ -17,7 +17,7 @@ export default async function ProductsPage({ searchParams }) {
   const initial = categories.some((c) => c.id === category) ? category : "all";
   return (
     <>
-      <PageHead title={t("Shop")} scene="rack">{t("Pool tables, payment systems and accessories. We confirm stock before you pay.")}</PageHead>
+      <PageHead title={t("Shop")} scene="rack" compact>{t("Pool tables, payment systems and accessories. We confirm stock before you pay.")}</PageHead>
       <section className="section-tight container">
         <CatalogBrowser key={initial} products={await getProducts()} initialCategory={initial} />
       </section>

@@ -221,6 +221,10 @@
 .page-head-text { align-self: center; padding-block: clamp(2rem, 4vw, 3.25rem); }
 .page-head h1 { margin: 0; }
 .page-head p { margin: 0.8rem 0 0; max-width: 62ch; font-size: 1.1rem; color: var(--muted); }
+.page-head-compact .container { grid-template-columns: minmax(0, 1fr); }
+.page-head-compact .page-head-text { padding-block: clamp(1rem, 2.2vw, 1.6rem); }
+.page-head-compact h1 { font-size: clamp(1.9rem, 3.5vw, 2.5rem); }
+.page-head-compact p { margin-top: 0.35rem; font-size: 1rem; }
 .prose { max-width: 760px; }
 .prose h2 { font-size: 1.4rem; margin-top: 2rem; }
 .prose .actions { margin-top: 2rem; }

@@ -14,7 +14,7 @@ export async function POST(request) {
   const name = String(body.login || "").trim().toLowerCase().slice(0, 120);
   if (rateLimited(request, `login:${name}`, 10, 15)) return tooMany();
 
-  const admin = checkLogin(body.login, body.password);
+  const admin = await checkLogin(body.login, body.password);
   const user = await findByLogin(body.login, body.password);
   if (!admin && !user) {
     await new Promise((r) => setTimeout(r, 600));

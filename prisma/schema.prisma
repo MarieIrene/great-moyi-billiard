@@ -220,3 +220,11 @@ model Review {
 
   @@index([status])
 }
+
+// A password an admin chose in Admin → My profile. It replaces the one in .env
+// for that admin (slot 0 = ADMIN_EMAIL, slot 1 = ADMIN2_EMAIL). Only a hash is kept.
+model AdminLogin {
+  slot         Int      @id
+  passwordHash String
+  updatedAt    DateTime @updatedAt
+}

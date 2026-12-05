@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
   FiCalendar, FiCreditCard, FiExternalLink, FiGrid, FiHelpCircle, FiImage, FiLogOut, FiMail, FiMenu,
-  FiPackage, FiSettings, FiShoppingCart, FiStar, FiTool, FiUsers,
+  FiPackage, FiSettings, FiShoppingCart, FiStar, FiTool, FiUser, FiUsers,
 } from "react-icons/fi";
 import Logo from "../Logo";
 import { ThemeToggle } from "../Prefs";
@@ -27,6 +27,9 @@ const GROUPS = [
     ["/admin/gallery", "Gallery", FiImage],
     ["/admin/faqs", "Questions", FiHelpCircle],
     ["/admin/settings", "Settings", FiSettings],
+  ]],
+  ["My account", [
+    ["/admin/profile", "My profile", FiUser],
   ]],
 ];
 

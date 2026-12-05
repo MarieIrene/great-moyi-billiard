@@ -23,7 +23,7 @@ export async function POST(request) {
   if (!admin && user.blocked) return json({ error: "This account is blocked. Please contact us." }, 403);
 
   const res = json({ ok: true, role: admin ? "admin" : "customer" });
-  res.cookies.set(ADMIN_COOKIE, admin ? createToken() : "", admin ? cookieOptions : { ...cookieOptions, maxAge: 0 });
+  res.cookies.set(ADMIN_COOKIE, admin ? createToken(admin) : "", admin ? cookieOptions : { ...cookieOptions, maxAge: 0 });
   res.cookies.set(USER_COOKIE, admin ? "" : createSession(user), admin ? { ...userCookieOptions, maxAge: 0 } : userCookieOptions);
   return res;
 }

@@ -30,7 +30,7 @@ For production: `npm run db:migrate && npm run build && npm start`
 
 Everyone uses the **Log in** button at the top of the website.
 
-- **Staff** use `ADMIN_EMAIL` and `ADMIN_PASSWORD` from `.env` and go to the dashboard. `/admin` also has its own login form. Changing either value, then restarting the app, logs out all staff.
+- **Staff** use `ADMIN_EMAIL` and `ADMIN_PASSWORD` from `.env` (and a second admin can use `ADMIN2_EMAIL` and `ADMIN2_PASSWORD`) and go to the dashboard. `/admin` also has its own login form. Changing either value, then restarting the app, logs out all staff.
 - **Customers** create an account with their name, phone number and password (email is optional). They log in with their phone number or email, and see their orders and bookings in **My account**.
 
 Customers must log in to order or book. To turn this off, use **Admin → Settings → Customer accounts**. Looking around, designing a table, sending messages and tracking with a reference never need an account. Staff can order and book for customers who call.

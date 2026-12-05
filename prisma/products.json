@@ -7,8 +7,14 @@
     "priceMax": null,
     "summary": "Our best-selling 1.2m pool table — solid, smooth and ready for business.",
     "description": "A sturdy 1.2m pool table built for bars, homes and gaming spots. Delivered and installed by our team, with a guarantee period included.",
-    "sizes": ["1.2m"],
-    "features": ["Free delivery & installation in service areas", "Guarantee period included", "Can be fitted with coin or Mobile Money system"],
+    "sizes": [
+      "1.2m"
+    ],
+    "features": [
+      "Free delivery & installation in service areas",
+      "Guarantee period included",
+      "Can be fitted with coin or Mobile Money system"
+    ],
     "image": "",
     "felt": "#0f6b4a",
     "featured": true,
@@ -22,8 +28,16 @@
     "priceMax": null,
     "summary": "Full convention-style pool table for serious players and busy venues.",
     "description": "Convention pool table with a professional playing surface. Ideal for clubs and commercial venues that want a premium table.",
-    "sizes": ["1.2m", "1.3m", "1.35m"],
-    "features": ["Professional playing surface", "Custom logo & branding available", "Free delivery & installation in service areas"],
+    "sizes": [
+      "1.2m",
+      "1.3m",
+      "1.35m"
+    ],
+    "features": [
+      "Professional playing surface",
+      "Custom logo & branding available",
+      "Free delivery & installation in service areas"
+    ],
     "image": "",
     "felt": "#1d4e89",
     "featured": true,
@@ -37,8 +51,13 @@
     "priceMax": null,
     "summary": "Convention model table — ask us for the available finishes.",
     "description": "Convention model billiard table. Our team confirms finish, size and live stock when you order.",
-    "sizes": ["1.2m"],
-    "features": ["Guarantee period included", "Delivery & installation"],
+    "sizes": [
+      "1.2m"
+    ],
+    "features": [
+      "Guarantee period included",
+      "Delivery & installation"
+    ],
     "image": "",
     "felt": "#7a1f2b",
     "featured": false,
@@ -52,8 +71,18 @@
     "priceMax": null,
     "summary": "Runs on coins or Mobile Money. Durable, easy to clean and easy to move.",
     "description": "Smart Pooltables earn money for your business: players pay with coins or Mobile Money (MoMo). They are durable, easy to clean and easy to move. Token value and coin mechanism can be customised.",
-    "sizes": ["1.1m", "1.2m", "1.3m", "1.35m"],
-    "features": ["Pay with coins or MoMo", "Token values 100 / 200 / 300 RWF", "1, 2 or 3-coin mechanism", "Durable & easy to clean"],
+    "sizes": [
+      "1.1m",
+      "1.2m",
+      "1.3m",
+      "1.35m"
+    ],
+    "features": [
+      "Pay with coins or MoMo",
+      "Token values 100 / 200 / 300 RWF",
+      "1, 2 or 3-coin mechanism",
+      "Durable & easy to clean"
+    ],
     "image": "",
     "felt": "#0e7c86",
     "featured": true,
@@ -67,25 +96,18 @@
     "priceMax": null,
     "summary": "Super League model pool table in multiple sizes.",
     "description": "Super League model pool table. Available in several sizes — contact us for the current price and stock.",
-    "sizes": ["1.1m", "1.2m", "1.3m", "1.35m"],
-    "features": ["Several sizes", "Logo & branding available"],
+    "sizes": [
+      "1.1m",
+      "1.2m",
+      "1.3m",
+      "1.35m"
+    ],
+    "features": [
+      "Several sizes",
+      "Logo & branding available"
+    ],
     "image": "",
     "felt": "#14532d",
-    "featured": false,
-    "inStock": true
-  },
-  {
-    "id": "kanze-nkwerek",
-    "name": "Kanze Nkwerek",
-    "category": "tables",
-    "price": null,
-    "priceMax": null,
-    "summary": "Kanze Nkwerek model pool table.",
-    "description": "Kanze Nkwerek model pool table. Contact us for sizes, price and live stock.",
-    "sizes": ["1.1m", "1.2m", "1.3m"],
-    "features": ["Delivery & installation", "Guarantee period included"],
-    "image": "",
-    "felt": "#4c1d95",
     "featured": false,
     "inStock": true
   },
@@ -97,8 +119,14 @@
     "priceMax": null,
     "summary": "Beto model pool table.",
     "description": "Beto model pool table. Contact us for sizes, price and live stock.",
-    "sizes": ["1.1m", "1.2m"],
-    "features": ["Delivery & installation", "Guarantee period included"],
+    "sizes": [
+      "1.1m",
+      "1.2m"
+    ],
+    "features": [
+      "Delivery & installation",
+      "Guarantee period included"
+    ],
     "image": "",
     "felt": "#9a3412",
     "featured": false,
@@ -112,8 +140,14 @@
     "priceMax": null,
     "summary": "Pool table with a hero-style themed design (Avengers theme on request).",
     "description": "A pool table with a bold themed design that makes your venue stand out. Ask us about available themes, including the Avengers theme.",
-    "sizes": ["1.2m", "1.3m"],
-    "features": ["Eye-catching themed design", "Custom branding available"],
+    "sizes": [
+      "1.2m",
+      "1.3m"
+    ],
+    "features": [
+      "Eye-catching themed design",
+      "Custom branding available"
+    ],
     "image": "",
     "felt": "#b91c1c",
     "featured": true,
@@ -127,8 +161,16 @@
     "priceMax": null,
     "summary": "Standard table pool model — prices from 200,000 to 1,000,000 RWF depending on size.",
     "description": "Standard pool table model. Prices generally range from 200,000 to 1,000,000 RWF depending on size and finish.",
-    "sizes": ["1.1m", "1.2m", "1.3m", "1.35m"],
-    "features": ["Many sizes", "Budget-friendly options"],
+    "sizes": [
+      "1.1m",
+      "1.2m",
+      "1.3m",
+      "1.35m"
+    ],
+    "features": [
+      "Many sizes",
+      "Budget-friendly options"
+    ],
     "image": "",
     "felt": "#166534",
     "featured": false,
@@ -143,7 +185,10 @@
     "summary": "Let players pay with Mobile Money — no coins needed.",
     "description": "Cashless payment system for your pool table. Players pay with Mobile Money (MoMo) and the table unlocks.",
     "sizes": [],
-    "features": ["Mobile Money payments", "Works with our Smart Pooltables"],
+    "features": [
+      "Mobile Money payments",
+      "Works with our Smart Pooltables"
+    ],
     "image": "",
     "felt": "#0e7c86",
     "featured": false,
@@ -158,7 +203,11 @@
     "summary": "Device + installation + WiFi router, all in one package.",
     "description": "Complete package: the payment device, professional installation and a WiFi router so your table is ready to accept payments.",
     "sizes": [],
-    "features": ["Device included", "Installation included", "WiFi router included"],
+    "features": [
+      "Device included",
+      "Installation included",
+      "WiFi router included"
+    ],
     "image": "",
     "felt": "#0e7c86",
     "featured": false,
@@ -173,7 +222,10 @@
     "summary": "Coin machine for 50 / 100 / 200 RWF tokens.",
     "description": "Coin machine (imashini) for pool tables. Accepts 50, 100 or 200 RWF tokens. Coin mechanism can be set to 1, 2 or 3 coins per game.",
     "sizes": [],
-    "features": ["50 / 100 / 200 RWF tokens", "1, 2 or 3 coins per game"],
+    "features": [
+      "50 / 100 / 200 RWF tokens",
+      "1, 2 or 3 coins per game"
+    ],
     "image": "",
     "felt": "#0f6b4a",
     "featured": false,
@@ -188,7 +240,9 @@
     "summary": "Ingufuri ya billiard for your table.",
     "description": "Ingufuri ya billiard. Contact our team for compatibility with your table model.",
     "sizes": [],
-    "features": ["Fits our table models"],
+    "features": [
+      "Fits our table models"
+    ],
     "image": "",
     "felt": "#0f6b4a",
     "featured": false,
@@ -203,7 +257,10 @@
     "summary": "Quality cue sticks for every player.",
     "description": "Quality billiard cue sticks. Prices from 50,000 to 65,000 RWF depending on the model.",
     "sizes": [],
-    "features": ["Several models", "Balanced for smooth play"],
+    "features": [
+      "Several models",
+      "Balanced for smooth play"
+    ],
     "image": "",
     "felt": "#0f6b4a",
     "featured": false,
@@ -218,7 +275,9 @@
     "summary": "Zankoni with white handles.",
     "description": "Zankoni with white handles. Contact us for price and stock.",
     "sizes": [],
-    "features": ["White handles"],
+    "features": [
+      "White handles"
+    ],
     "image": "",
     "felt": "#0f6b4a",
     "featured": false,
@@ -233,9 +292,423 @@
     "summary": "Keep chalk handy and your table clean.",
     "description": "Chalk holders for players. Contact us for price and stock.",
     "sizes": [],
-    "features": ["Keeps chalk close to play"],
+    "features": [
+      "Keeps chalk close to play"
+    ],
     "image": "",
     "felt": "#0f6b4a",
+    "featured": false,
+    "inStock": true
+  },
+  {
+    "id": "mini-pool-table",
+    "name": "Mini Pool Table 0.9m",
+    "category": "tables",
+    "price": null,
+    "priceMax": null,
+    "summary": "A compact table for children, small rooms and offices.",
+    "description": "A smaller pool table with full-size fun. A good first table for families, small bars and waiting rooms.",
+    "sizes": [
+      "0.9m"
+    ],
+    "features": [
+      "Fits small rooms",
+      "Balls and cues included",
+      "Delivery & installation"
+    ],
+    "image": "",
+    "featured": false,
+    "inStock": true
+  },
+  {
+    "id": "folding-pool-table",
+    "name": "Folding Pool Table",
+    "category": "tables",
+    "price": null,
+    "priceMax": null,
+    "summary": "Folds away when you need the space back.",
+    "description": "A pool table with folding legs, easy to store and move. Ideal for homes, events and venues that change their layout.",
+    "sizes": [
+      "1.1m",
+      "1.2m"
+    ],
+    "features": [
+      "Folding legs",
+      "Easy to store and move",
+      "Guarantee period included"
+    ],
+    "image": "",
+    "featured": false,
+    "inStock": true
+  },
+  {
+    "id": "outdoor-pool-table",
+    "name": "Outdoor Pool Table",
+    "category": "tables",
+    "price": null,
+    "priceMax": null,
+    "summary": "Built for terraces, gardens and open-air bars.",
+    "description": "An outdoor pool table with a weather-resistant frame and cloth. Ask us about covers to protect it from rain and sun.",
+    "sizes": [
+      "1.2m",
+      "1.3m"
+    ],
+    "features": [
+      "Weather-resistant frame",
+      "Water-resistant cloth",
+      "Cover available"
+    ],
+    "image": "",
+    "featured": false,
+    "inStock": true
+  },
+  {
+    "id": "dining-pool-table",
+    "name": "Dining Pool Table",
+    "category": "tables",
+    "price": null,
+    "priceMax": null,
+    "summary": "A pool table that becomes a dining table.",
+    "description": "Play pool, then put the top on and use it as a dining or meeting table. Great for homes and restaurants with little space.",
+    "sizes": [
+      "1.2m",
+      "1.3m"
+    ],
+    "features": [
+      "Removable dining top",
+      "Two tables in one",
+      "Custom finish on request"
+    ],
+    "image": "",
+    "featured": true,
+    "inStock": true
+  },
+  {
+    "id": "snooker-table",
+    "name": "Snooker Table",
+    "category": "tables",
+    "price": null,
+    "priceMax": null,
+    "summary": "A large table for snooker clubs and serious players.",
+    "description": "A full snooker table with a professional playing surface and pockets. Our team delivers, levels and installs it.",
+    "sizes": [
+      "2.4m",
+      "3.0m"
+    ],
+    "features": [
+      "Professional cloth",
+      "Delivery & levelling",
+      "Guarantee period included"
+    ],
+    "image": "",
+    "featured": false,
+    "inStock": true
+  },
+  {
+    "id": "coin-acceptor",
+    "name": "Coin Acceptor",
+    "category": "machines",
+    "price": null,
+    "priceMax": null,
+    "summary": "A replacement coin mechanism for coin-operated tables.",
+    "description": "Replaces a worn or broken coin mechanism. We set it to your token value and number of coins per game.",
+    "sizes": [],
+    "features": [
+      "Set to 100, 200 or 300 RWF",
+      "1, 2 or 3 coins per game",
+      "Fitting by our team"
+    ],
+    "image": "",
+    "featured": false,
+    "inStock": true
+  },
+  {
+    "id": "game-tokens",
+    "name": "Game Tokens (pack of 100)",
+    "category": "machines",
+    "price": null,
+    "priceMax": null,
+    "summary": "Tokens for coin-operated pool tables.",
+    "description": "A pack of 100 tokens for coin-operated tables. Ask us for tokens that match your machine.",
+    "sizes": [],
+    "features": [
+      "100 tokens per pack",
+      "Matches our coin systems"
+    ],
+    "image": "",
+    "featured": false,
+    "inStock": true
+  },
+  {
+    "id": "pool-ball-set",
+    "name": "Pool Ball Set 57mm",
+    "category": "accessories",
+    "price": null,
+    "priceMax": null,
+    "summary": "A full set of 16 standard pool balls.",
+    "description": "Sixteen hard-wearing 57mm pool balls: 1 to 15 and a white cue ball. Bright colours that last.",
+    "sizes": [
+      "57mm"
+    ],
+    "features": [
+      "16 balls",
+      "Standard 57mm size",
+      "Hard-wearing resin"
+    ],
+    "image": "",
+    "featured": true,
+    "inStock": true
+  },
+  {
+    "id": "snooker-ball-set",
+    "name": "Snooker Ball Set",
+    "category": "accessories",
+    "price": null,
+    "priceMax": null,
+    "summary": "22 balls for a full game of snooker.",
+    "description": "A full snooker set: 15 reds, 6 colours and a white cue ball, in the standard size.",
+    "sizes": [
+      "52mm"
+    ],
+    "features": [
+      "22 balls",
+      "Standard snooker size"
+    ],
+    "image": "",
+    "featured": false,
+    "inStock": true
+  },
+  {
+    "id": "spare-cue-ball",
+    "name": "Spare Cue Ball",
+    "category": "accessories",
+    "price": null,
+    "priceMax": null,
+    "summary": "A replacement white ball for pool tables.",
+    "description": "A white cue ball to replace a lost or damaged one. Ask us for the right size for your table.",
+    "sizes": [
+      "57mm"
+    ],
+    "features": [
+      "Standard size",
+      "Hard-wearing resin"
+    ],
+    "image": "",
+    "featured": false,
+    "inStock": true
+  },
+  {
+    "id": "triangle-rack",
+    "name": "Triangle Rack",
+    "category": "accessories",
+    "price": null,
+    "priceMax": null,
+    "summary": "Racks the balls tight for a clean break.",
+    "description": "A strong triangle rack that keeps the balls tight together for a fair break.",
+    "sizes": [],
+    "features": [
+      "Strong frame",
+      "For 57mm balls"
+    ],
+    "image": "",
+    "featured": false,
+    "inStock": true
+  },
+  {
+    "id": "pool-table-cover",
+    "name": "Pool Table Cover",
+    "category": "accessories",
+    "price": null,
+    "priceMax": null,
+    "summary": "Keeps dust, drinks and sun off your table.",
+    "description": "A fitted cover that protects the cloth when the table is not in use. Made to the size of your table.",
+    "sizes": [
+      "1.2m",
+      "1.3m",
+      "1.35m"
+    ],
+    "features": [
+      "Fitted to your table",
+      "Protects the cloth"
+    ],
+    "image": "",
+    "featured": false,
+    "inStock": true
+  },
+  {
+    "id": "billiard-cloth",
+    "name": "Billiard Cloth",
+    "category": "accessories",
+    "price": null,
+    "priceMax": null,
+    "summary": "New cloth for a faster, smoother game.",
+    "description": "Replacement cloth for pool and snooker tables, in several colours. Our team can fit it for you.",
+    "sizes": [
+      "1.2m",
+      "1.3m",
+      "1.35m"
+    ],
+    "features": [
+      "Several colours",
+      "Fitting by our team"
+    ],
+    "image": "",
+    "featured": false,
+    "inStock": true
+  },
+  {
+    "id": "cue-tips",
+    "name": "Cue Tips (pack of 10)",
+    "category": "accessories",
+    "price": null,
+    "priceMax": null,
+    "summary": "Replacement tips that keep your cues playing well.",
+    "description": "A pack of 10 cue tips. Fresh tips give better control and fewer miscues.",
+    "sizes": [],
+    "features": [
+      "10 tips per pack",
+      "Fits standard cues"
+    ],
+    "image": "",
+    "featured": false,
+    "inStock": true
+  },
+  {
+    "id": "chalk-box",
+    "name": "Chalk Box (12 pieces)",
+    "category": "accessories",
+    "price": null,
+    "priceMax": null,
+    "summary": "A box of 12 cue chalks.",
+    "description": "A box of 12 chalk pieces to keep cues gripping the ball.",
+    "sizes": [],
+    "features": [
+      "12 pieces",
+      "Blue chalk"
+    ],
+    "image": "",
+    "featured": false,
+    "inStock": true
+  },
+  {
+    "id": "wall-cue-rack",
+    "name": "Wall Cue Rack",
+    "category": "accessories",
+    "price": null,
+    "priceMax": null,
+    "summary": "Holds cues and balls neatly on the wall.",
+    "description": "A wall rack for cues and balls. Keeps cues straight and the room tidy.",
+    "sizes": [],
+    "features": [
+      "Holds 6 to 8 cues",
+      "Space for balls"
+    ],
+    "image": "",
+    "featured": false,
+    "inStock": true
+  },
+  {
+    "id": "bridge-stick",
+    "name": "Bridge Rest Stick",
+    "category": "accessories",
+    "price": null,
+    "priceMax": null,
+    "summary": "A rest for long shots across the table.",
+    "description": "A bridge rest that helps players reach long shots and play steady.",
+    "sizes": [],
+    "features": [
+      "Strong metal head",
+      "Standard length"
+    ],
+    "image": "",
+    "featured": false,
+    "inStock": true
+  },
+  {
+    "id": "cue-case",
+    "name": "Cue Case",
+    "category": "accessories",
+    "price": null,
+    "priceMax": null,
+    "summary": "Carry and protect your cue.",
+    "description": "A padded case that protects a cue when you travel or store it.",
+    "sizes": [],
+    "features": [
+      "Padded inside",
+      "Shoulder strap"
+    ],
+    "image": "",
+    "featured": false,
+    "inStock": true
+  },
+  {
+    "id": "table-brush",
+    "name": "Table Brush",
+    "category": "accessories",
+    "price": null,
+    "priceMax": null,
+    "summary": "Cleans the cloth without damaging it.",
+    "description": "A soft brush made for billiard cloth. Brushing often keeps the table fast and clean.",
+    "sizes": [],
+    "features": [
+      "Soft bristles",
+      "Safe for the cloth"
+    ],
+    "image": "",
+    "featured": false,
+    "inStock": true
+  },
+  {
+    "id": "pocket-set",
+    "name": "Replacement Pockets (set of 6)",
+    "category": "accessories",
+    "price": null,
+    "priceMax": null,
+    "summary": "New pockets for a worn or torn table.",
+    "description": "A set of six pockets to replace worn ones. Our team can fit them during a repair visit.",
+    "sizes": [],
+    "features": [
+      "Set of 6",
+      "Fitting by our team"
+    ],
+    "image": "",
+    "featured": false,
+    "inStock": true
+  },
+  {
+    "id": "scoreboard",
+    "name": "Wall Scoreboard",
+    "category": "accessories",
+    "price": null,
+    "priceMax": null,
+    "summary": "Keep the score for every game.",
+    "description": "A wall scoreboard for pool and snooker, easy to read across the room.",
+    "sizes": [],
+    "features": [
+      "Easy to read",
+      "Mounts on the wall"
+    ],
+    "image": "",
+    "featured": false,
+    "inStock": true
+  },
+  {
+    "id": "pool-table-light",
+    "name": "Pool Table Light",
+    "category": "accessories",
+    "price": null,
+    "priceMax": null,
+    "summary": "Bright, even light over the whole table.",
+    "description": "A light made to hang over a pool table, so every ball is clear and there are no shadows.",
+    "sizes": [
+      "1.2m",
+      "1.5m"
+    ],
+    "features": [
+      "Even light, no shadows",
+      "Hangs over the table"
+    ],
+    "image": "",
     "featured": false,
     "inStock": true
   }

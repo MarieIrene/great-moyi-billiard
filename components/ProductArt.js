@@ -7,13 +7,13 @@ function drawingFor({ id = "", category }) {
   if (/cue|zankoni|stick/.test(id)) return "cues";
   if (/chalk/.test(id)) return "chalk";
   if (/ingufuri|lock/.test(id)) return "lock";
-  if (/coin/.test(id)) return "coins";
+  if (/coin|token/.test(id)) return "coins";
   if (category === "machines") return "phone";
   return "balls";
 }
 
 const GOLD = "var(--secondary)";
-const DARK = "var(--primary)";
+const DARK = "var(--ink)";
 
 const DRAWINGS = {
   cues: (

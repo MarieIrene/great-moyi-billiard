@@ -122,3 +122,9 @@ Login limits and form limits are kept in the app's memory. With one server they 
 | `app/admin`, `components/admin/` | Dashboard |
 
 Every new admin page must use `adminPage()` from `lib/admin.js`, and every new admin API route must call `requireAdmin()`.
+
+## Language, dark mode and passwords
+
+- **English / Kinyarwanda:** the EN · RW switch in the header. Translations are in `lib/i18n-rw.js` (English text is the key; anything missing stays in English). The admin area stays in English.
+- **Light / dark mode:** the sun/moon button in the header and in the admin sidebar. Both choices are remembered in cookies.
+- **Forgotten passwords:** customers use *Forgot your password?* on the login page. If `SMTP_*` is set in `.env` the reset link is emailed; otherwise the customer appears in Admin → Customers as *Wants a new password*, and staff create a one-time link (valid 24 hours) and send it on WhatsApp.

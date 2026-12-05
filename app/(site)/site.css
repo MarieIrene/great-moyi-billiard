@@ -253,18 +253,6 @@
 .account-records .btn { min-width: 92px; }
 
 /* Install the app */
-.install-card { position: fixed; left: 18px; bottom: 18px; z-index: 41; display: flex; align-items: center; gap: 1rem; width: min(370px, 100vw - 108px); padding: 1rem; border: 1.5px solid var(--secondary); border-radius: var(--radius); background: var(--glass); -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); color: var(--primary); box-shadow: 0 14px 34px rgb(138 90 18 / 0.22); }
-.install-card .logo-image { flex: none; width: 92px; height: auto; }
-.install-card > div { display: grid; justify-items: start; gap: 0.15rem; }
-.install-card .btn { margin-top: 0.5rem; min-height: 44px; }
-.install-close { position: absolute; top: 0; right: 0; display: grid; place-items: center; width: 44px; height: 44px; border: 0; background: none; color: var(--muted); }
-.install-close:hover { color: var(--primary); }
-.install-help { width: min(460px, 100vw - 32px); padding: 0; border: 0; border-top: 3px solid var(--secondary); box-shadow: var(--shadow); border-radius: var(--radius); background: var(--surface); color: var(--primary); text-align: left; }
-.install-help::backdrop { background: rgb(32 32 32 / 0.35); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
-.install-help > div { padding: 1.25rem; }
-.install-help dt { margin-top: 1rem; font-weight: 750; }
-.install-help dd { margin: 0; }
-.footer .install-help h2 { color: inherit; font-size: 1.5rem; margin: 0; }
 
 /* Tracking */
 .track { display: grid; gap: 1.25rem; }
@@ -342,8 +330,6 @@
   .account-records li > div { grid-column: 1 / -1; }
   .account-records .status { justify-self: start; white-space: normal; flex: initial; }
   .login-prompt .btn { flex: 1 1 100%; }
-  .install-card { left: 12px; bottom: 12px; width: calc(100vw - 98px); gap: 0.7rem; padding: 0.8rem; }
-  .install-card .logo-image { width: 62px; }
 }
 @media (max-width: 420px) {
 }
@@ -455,8 +441,6 @@ a.dash-tile:hover { border-color: var(--secondary); box-shadow: var(--shadow); }
 .footer-bottom { border-top: 1px solid var(--line); font-size: 0.85rem; }
 .footer-bottom .container { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 2rem; padding-block: 0.9rem; }
 .footer-legal { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1.4rem; }
-.footer-bottom a:hover, .footer-install:hover { color: var(--gold-ink); }
-.footer-install { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
 @media (max-width: 1050px) {
   .footer-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .footer-brand, .footer-contact { grid-column: span 3; }

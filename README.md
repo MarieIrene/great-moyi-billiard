@@ -3,7 +3,7 @@
 Online shop, service bookings and staff dashboard for THE GREAT MOYI BILLIARDS LTD.
 Built with Next.js 15, React 19, PostgreSQL and Prisma.
 
-**Colours** (taken from the logo's gold finish): white `#FFFFFF` is the main background and `#F8F6F1` the soft one. Text is dark gray `#202020`. Gold `#E1A63E` is for buttons, headings, icons, borders and highlights, with champagne `#F1C053`, dark gold `#C98A2B` and light gold `#F9D271` for gradients. Small gold text uses the deeper `#8A5A12`, so it stays readable. They are set at the top of `app/globals.css`, and in `lib/site.js` for the pool table game and the offline page. The pool table drawings keep a charcoal body. Only the logo and uploaded photos have other colours.
+**Colours** (taken from the logo's gold finish): white `#FFFFFF` is the main background and `#F8F6F1` the soft one. Text is dark gray `#202020`. Gold `#E1A63E` is for buttons, headings, icons, borders and highlights, with champagne `#F1C053`, dark gold `#C98A2B` and light gold `#F9D271` for gradients. Small gold text uses the deeper `#8A5A12`, so it stays readable. They are set at the top of `app/globals.css`, and in `lib/site.js` for the pool table game. The pool table drawings keep a charcoal body. Only the logo and uploaded photos have other colours.
 
 **Logo:** `public/logo.webp` (website) and `public/logo.png` are made for white and light backgrounds. `public/logo-on-dark.webp` is for dark areas, such as the pool table cloth. The browser icon and sharing image are in `app/`.
 
@@ -30,18 +30,16 @@ For production: `npm run db:migrate && npm run build && npm start`
 
 Everyone uses the **Log in** button at the top of the website.
 
-- **Staff** use `ADMIN_EMAIL` and `ADMIN_PASSWORD` from `.env` (and a second admin can use `ADMIN2_EMAIL` and `ADMIN2_PASSWORD`) and go to the dashboard. `/admin` also has its own login form. Changing either value, then restarting the app, logs out all staff.
+- **Staff** use `ADMIN_EMAIL` and `ADMIN_PASSWORD` from `.env` (and a second admin can use `ADMIN2_EMAIL` and `ADMIN2_PASSWORD`) and go to the dashboard. Each admin can choose a new password in Admin → My profile; from then on that password is used instead of the one in `.env` (it is stored only as a hash). `/admin` also has its own login form. Changing either value, then restarting the app, logs out all staff.
 - **Customers** create an account with their name, phone number and password (email is optional). They log in with their phone number or email, and see their orders and bookings in **My account**.
 
 Customers must log in to order or book. To turn this off, use **Admin → Settings → Customer accounts**. Looking around, designing a table, sending messages and tracking with a reference never need an account. Staff can order and book for customers who call.
 
 **Forgotten passwords:** there are no automatic emails or SMS messages, so staff create a new password in **Admin → Customers → Manage**. Phone numbers are not checked at sign-up. Call the account's number first, and send the new password only there. For the same reason, an account never shows older orders just because the phone number matches. The customer adds each one with its reference and phone number.
 
-## Phone app (PWA)
+## No installable app
 
-Visitors can install the website on a phone or computer with **Install the app** in the footer or phone menu. Without internet, the app shows a page with the phone number and opens the website again when the connection returns. Pages are never saved on the device, so prices stay current and account details stay private.
-
-Installing needs HTTPS (or localhost). The files are `app/manifest.js`, `public/sw.js`, `app/offline/route.js`, `components/InstallApp.js` and `public/icons/`.
+The website is not an installable app (PWA): there is no manifest, install button or offline page. Browsers that installed the old version get `public/sw.js`, which clears its cache and removes itself, and `components/RemoveServiceWorker.js` unregisters any service worker left behind. Keep both for a while, until old visitors have come back once.
 
 ## How an order works
 
@@ -84,7 +82,7 @@ Bookings work in a similar way. Each start time accepts a limited number of book
 2. In **Admin → Products**, add real photos. Products without one show a drawing. Check every price.
 3. Ask the company to review the Terms, Privacy and Questions pages, including its guarantee and service areas.
 4. In `.env`, set `NEXT_PUBLIC_SITE_URL` to the real domain **before** running `npm run build`.
-5. Use HTTPS. In production, logging in and installing the app do not work over plain HTTP (except on localhost).
+5. Use HTTPS. In production, logging in does not work over plain HTTP (except on localhost).
 6. Run the site behind a reverse proxy such as Nginx that sets `X-Forwarded-For`. The limits on repeated requests depend on it.
 7. Set up the production database (`npm run db:migrate` and `npm run db:seed`) and its daily backups.
 

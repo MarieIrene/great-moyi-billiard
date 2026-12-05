@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { FaEnvelope, FaFacebookF, FaInstagram, FaMapMarkerAlt, FaPhoneAlt, FaTiktok, FaWhatsapp } from "react-icons/fa";
 import { FiClock } from "react-icons/fi";
-import { InstallButton } from "./InstallApp";
 import Logo from "./Logo";
 import { getT } from "@/lib/i18n-server";
 import { site, telLink, whatsappLink } from "@/lib/site";
@@ -74,7 +73,6 @@ export default async function Footer({ settings, hasGallery }) {
           <span className="footer-legal">
             <Link href="/privacy">{t("Privacy")}</Link>
             <Link href="/terms">{t("Terms")}</Link>
-            <InstallButton className="footer-install" />
           </span>
         </div>
       </div>

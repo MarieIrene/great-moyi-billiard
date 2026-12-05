@@ -4,7 +4,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { FiCalendar, FiHome, FiMenu, FiPhone, FiShoppingBag, FiShoppingCart, FiTool, FiUser } from "react-icons/fi";
 import { FaPhoneAlt } from "react-icons/fa";
-import { InstallButton } from "./InstallApp";
 import Logo from "./Logo";
 import ScrollBall from "./ScrollBall";
 import SideDrawer from "./SideDrawer";
@@ -83,7 +82,6 @@ export default function Header() {
           )}
           <Link href="/book" className="btn btn-gold"><FiCalendar aria-hidden="true" /> {t("Book a service")}</Link>
           <Link href={account.href} className="btn btn-line"><FiUser aria-hidden="true" /> {user ? account.title || account.label : t("Log in")}</Link>
-          <InstallButton className="btn btn-line" />
         </div>
         <div className="side-foot">
           <div className="side-pref"><span>{t("Language")}</span><LanguageSwitch /></div>

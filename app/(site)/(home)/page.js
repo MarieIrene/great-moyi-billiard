@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { FiArrowRight, FiCheck } from "react-icons/fi";
 import HeroTable from "@/components/HeroTable";
-import InstallCard from "@/components/InstallApp";
 import ProductCard from "@/components/ProductCard";
 import EarningsCalculator from "@/components/EarningsCalculator";
 import ContactLink from "@/components/ContactLink";
@@ -117,7 +116,6 @@ export default async function Home() {
           </div>
         </div>
       </section>
-      <InstallCard />
     </>
   );
 }

@@ -3,10 +3,11 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
-  FiCalendar, FiGrid, FiHome, FiLogOut, FiMessageCircle, FiPackage, FiSettings, FiShoppingBag, FiTool,
+  FiBriefcase, FiCalendar, FiGrid, FiHome, FiLogOut, FiMessageCircle, FiPackage, FiSettings, FiShoppingBag, FiShoppingCart, FiTool,
 } from "react-icons/fi";
 import Logo from "./Logo";
 import { LanguageSwitch, ThemeToggle, useT } from "./Prefs";
+import { useCart } from "./Providers";
 import { logout } from "@/lib/client";
 
 const MINE = [
@@ -18,6 +19,7 @@ const MINE = [
 const SITE = [
   ["/", "Home page", FiHome],
   ["/products", "Shop", FiPackage],
+  ["/services", "Services", FiBriefcase],
   ["/book", "Book a service", FiTool],
   ["/contact", "Contact us", FiMessageCircle],
 ];
@@ -33,14 +35,15 @@ function LogoutButton({ className, children }) {
   );
 }
 
-// The customer dashboard frame: a side menu fixed to the left edge on every
-// account page (icons only on small phones), and a top bar with Home and Log out.
-export default function DashboardShell({ name, phone, counts = {}, children }) {
+// The customer's side menu, fixed to the left edge. It is shown on every page
+// while a customer is logged in (icons only on small screens).
+export function CustomerSidebar({ name, phone, counts = {} }) {
   const t = useT();
   const pathname = usePathname();
+  const cart = useCart();
   const initials = name.split(" ").filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join("");
   const item = ([href, label, Icon, count]) => {
-    const current = href === "/account" ? pathname === href : href !== "/" && pathname.startsWith(href);
+    const current = href === "/account" || href === "/" ? pathname === href : pathname.startsWith(href);
     return (
       <Link key={href} href={href} aria-current={current ? "page" : undefined} title={t(label)}>
         <Icon aria-hidden="true" />
@@ -49,24 +52,38 @@ export default function DashboardShell({ name, phone, counts = {}, children }) {
       </Link>
     );
   };
+  return (
+    <aside className="acc-side">
+      <Logo className="acc-logo" />
+      <Link href="/account" className="acc-user" title={name}>
+        <span className="acc-avatar" aria-hidden="true">{initials}</span>
+        <span className="acc-label"><b>{name}</b><small>+{phone}</small></span>
+      </Link>
+      <nav className="acc-nav" aria-label={t("My dashboard")}>
+        <p className="acc-nav-title">{t("My account")}</p>
+        {MINE.map(item)}
+        <p className="acc-nav-title">{t("Website")}</p>
+        {SITE.map(item)}
+        {cart?.count > 0 && (
+          <button type="button" className="acc-cart" onClick={() => cart.setOpen(true)} title={t("Your cart")}>
+            <FiShoppingCart aria-hidden="true" />
+            <span className="acc-label">{t("Your cart")}</span>
+            <span className="acc-count">{cart.count}</span>
+          </button>
+        )}
+      </nav>
+      <LogoutButton className="acc-logout"><span className="acc-label">{t("Log out")}</span></LogoutButton>
+    </aside>
+  );
+}
 
+// The account pages: the side menu, and a top bar with Home and Log out.
+export default function DashboardShell({ name, phone, counts = {}, children }) {
+  const t = useT();
   return (
     <div className="acc">
       <a href="#main" className="skip-link">{t("Skip to content")}</a>
-      <aside className="acc-side">
-        <Logo className="acc-logo" />
-        <div className="acc-user" title={name}>
-          <span className="acc-avatar" aria-hidden="true">{initials}</span>
-          <span className="acc-label"><b>{name}</b><small>+{phone}</small></span>
-        </div>
-        <nav className="acc-nav" aria-label={t("My dashboard")}>
-          <p className="acc-nav-title">{t("My account")}</p>
-          {MINE.map(item)}
-          <p className="acc-nav-title">{t("Website")}</p>
-          {SITE.map(item)}
-        </nav>
-        <LogoutButton className="acc-logout"><span className="acc-label">{t("Log out")}</span></LogoutButton>
-      </aside>
+      <CustomerSidebar name={name} phone={phone} counts={counts} />
       <div className="acc-main">
         <header className="acc-top">
           <Link href="/" className="btn btn-line btn-sm acc-home"><FiHome aria-hidden="true" /> <span>{t("Home page")}</span></Link>

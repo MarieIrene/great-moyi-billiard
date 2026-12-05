@@ -15,7 +15,7 @@
 .acc-logo { display: block; width: 150px; margin: 0.25rem 0.4rem 0.25rem; }
 .acc-logo .logo-image { width: 100%; height: auto; }
 
-.acc-user { display: flex; align-items: center; gap: 0.75rem; padding: 0.8rem; border: 1px solid var(--line); border-radius: 14px; background: color-mix(in srgb, var(--surface) 75%, transparent); }
+.acc-user { color: var(--primary); text-decoration: none; display: flex; align-items: center; gap: 0.75rem; padding: 0.8rem; border: 1px solid var(--line); border-radius: 14px; background: color-mix(in srgb, var(--surface) 75%, transparent); }
 .acc-user .acc-label { display: grid; min-width: 0; }
 .acc-user b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .acc-user small { color: var(--muted); }
@@ -24,9 +24,9 @@
 .acc-nav { display: grid; gap: 0.2rem; }
 .acc-nav-title { margin: 0.75rem 0.6rem 0.3rem; color: var(--faint); font-size: 0.74rem; font-weight: 750; letter-spacing: 0.09em; text-transform: uppercase; }
 .acc-nav-title:first-child { margin-top: 0.2rem; }
-.acc-nav a { position: relative; display: flex; align-items: center; gap: 0.75rem; min-height: 46px; padding: 0.35rem 0.6rem; border-radius: 11px; color: var(--primary); font-weight: 600; text-decoration: none; transition: background 0.15s, color 0.15s; }
-.acc-nav a svg { flex: none; box-sizing: content-box; width: 1.1rem; height: 1.1rem; padding: 7px; border-radius: 9px; background: var(--secondary-soft); color: var(--gold-ink); }
-.acc-nav a:hover { background: var(--secondary-soft); }
+.acc-nav :is(a, .acc-cart) { position: relative; width: 100%; border: 0; background: none; font: inherit; text-align: left; cursor: pointer; display: flex; align-items: center; gap: 0.75rem; min-height: 46px; padding: 0.35rem 0.6rem; border-radius: 11px; color: var(--primary); font-weight: 600; text-decoration: none; transition: background 0.15s, color 0.15s; }
+.acc-nav :is(a, .acc-cart) svg { flex: none; box-sizing: content-box; width: 1.1rem; height: 1.1rem; padding: 7px; border-radius: 9px; background: var(--secondary-soft); color: var(--gold-ink); }
+.acc-nav :is(a, .acc-cart):hover { background: var(--secondary-soft); }
 .acc-nav a[aria-current="page"] { background: var(--gold-grad); color: var(--on-gold); box-shadow: 0 6px 16px rgb(201 138 43 / 0.28); }
 .acc-nav a[aria-current="page"] svg { background: rgb(255 255 255 / 0.45); color: var(--on-gold); }
 .acc-count { margin-left: auto; min-width: 24px; padding: 0.1rem 0.45rem; border-radius: 99px; background: var(--primary); color: var(--surface); font-size: 0.78rem; font-weight: 750; text-align: center; }
@@ -84,6 +84,7 @@
 .acc-facts { display: grid; gap: 0.6rem; margin: 0; padding: 0; list-style: none; }
 .acc-facts li { display: flex; align-items: center; gap: 0.6rem; overflow-wrap: anywhere; }
 .acc-facts svg { flex: none; color: var(--gold-dark); }
+.acc-facts svg.ic-phone { color: #1a73e8; }
 .acc-help { background: radial-gradient(20rem 10rem at 100% 0%, color-mix(in srgb, var(--gold-light) 28%, transparent), transparent 70%), var(--surface); border-color: var(--line-gold); }
 .acc-help p { color: var(--muted); }
 
@@ -91,6 +92,13 @@
 .acc-pref { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.75rem 0; border-top: 1px solid var(--line); }
 .acc-pref span { display: grid; }
 .acc-pref small { color: var(--muted); }
+
+/* On shop pages the same side menu sits beside the usual header, page and footer.
+   The menu replaces the header links, so those are hidden. */
+.acc-site { background: var(--paper); }
+.header-side .nav, .header-side .menu-btn { display: none !important; }
+.header-side .header-tools { margin-left: auto; }
+.header-side .header-inner > .logo { display: none; }
 
 @media (max-width: 1150px) {
   .acc-grid { grid-template-columns: minmax(0, 1fr); }
@@ -106,9 +114,8 @@
   .acc-user { padding: 0; border: 0; background: none; }
   .acc-avatar { width: 40px; height: 40px; font-size: 0.9rem; }
   .acc-nav { gap: 0.35rem; padding-top: 0.5rem; border-top: 1px solid var(--line); }
-  .acc-nav a { justify-content: center; width: 52px; min-height: 48px; padding: 0; }
+  .acc-nav :is(a, .acc-cart) { justify-content: center; width: 52px; min-height: 48px; padding: 0; }
   .acc-nav p.acc-nav-title + a { margin-top: 0; }
-  .acc-nav a:nth-of-type(5) { margin-top: 0.6rem; }
   .acc-count { position: absolute; top: 1px; right: 1px; min-width: 18px; padding: 0 0.3rem; font-size: 0.68rem; }
   .acc-logout { justify-content: center; width: 52px; padding: 0; }
 }

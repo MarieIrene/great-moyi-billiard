@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { FiCalendar, FiHome, FiMenu, FiPhone, FiShoppingBag, FiShoppingCart, FiTool, FiUser } from "react-icons/fi";
+import { FaPhoneAlt } from "react-icons/fa";
 import { InstallButton } from "./InstallApp";
 import Logo from "./Logo";
 import ScrollBall from "./ScrollBall";
@@ -32,7 +33,7 @@ export default function Header() {
   useEffect(() => setMenu(false), [pathname]);
 
   return (
-    <header className="header">
+    <header className={user?.role === "customer" ? "header header-side" : "header"}>
       <div className="topbar">
         <div className="container topbar-inner">
           <span>{t(settings.announcement || settings.hours)}</span>
@@ -58,10 +59,6 @@ export default function Header() {
           <Link href={account.href} className="btn btn-line btn-sm account-btn" title={account.title}>
             <FiUser aria-hidden="true" /> {account.title && <span className="sr-only">{account.title}: </span>}<span className="account-name">{account.label}</span>
           </Link>
-          <button className="tool-btn" onClick={() => cart.setOpen(true)} aria-label={t("Open cart, {n} items", { n: cart.count })}>
-            <FiShoppingCart />
-            {cart.count > 0 && <span className="cart-count">{cart.count}</span>}
-          </button>
           <button className="tool-btn menu-btn" onClick={() => setMenu(true)} aria-haspopup="dialog" aria-expanded={menu} aria-label={t("Open menu")}>
             <FiMenu />
           </button>
@@ -79,6 +76,11 @@ export default function Header() {
           })}
         </nav>
         <div className="side-actions">
+          {cart.count > 0 && (
+            <button type="button" className="btn btn-line" onClick={() => { setMenu(false); cart.setOpen(true); }}>
+              <FiShoppingCart aria-hidden="true" /> {t("Your cart")} ({cart.count})
+            </button>
+          )}
           <Link href="/book" className="btn btn-gold"><FiCalendar aria-hidden="true" /> {t("Book a service")}</Link>
           <Link href={account.href} className="btn btn-line"><FiUser aria-hidden="true" /> {user ? account.title || account.label : t("Log in")}</Link>
           <InstallButton className="btn btn-line" />
@@ -86,7 +88,7 @@ export default function Header() {
         <div className="side-foot">
           <div className="side-pref"><span>{t("Language")}</span><LanguageSwitch /></div>
           <div className="side-pref"><span>{t("Light or dark")}</span><ThemeToggle /></div>
-          {settings.phone && <a className="side-phone" href={telLink(settings.phone)}><FiPhone aria-hidden="true" /> {settings.phone}</a>}
+          {settings.phone && <a className="side-phone" href={telLink(settings.phone)}><span className="brand-ic brand-ic-phone"><FaPhoneAlt aria-hidden="true" /></span> {settings.phone}</a>}
         </div>
       </SideDrawer>
       <ScrollBall />

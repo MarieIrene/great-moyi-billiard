@@ -1,6 +1,5 @@
-import { FiPhone } from "react-icons/fi";
 import ContactForm from "@/components/ContactForm";
-import { FaWhatsapp } from "react-icons/fa";
+import { FaPhoneAlt, FaWhatsapp } from "react-icons/fa";
 import PageHead from "@/components/PageHead";
 import { getSettings } from "@/lib/db";
 import { telLink, whatsappLink } from "@/lib/site";
@@ -25,8 +24,8 @@ export default async function ContactPage() {
             {s.email && <div><dt>{t("Email")}</dt><dd><a className="link" href={`mailto:${s.email}`}>{s.email}</a></dd></div>}
           </dl>
           <div className="actions">
-            {s.phone && <a className="btn btn-gold" href={telLink(s.phone)}><FiPhone /> {t("Call us")}</a>}
-            {whatsappLink(s, t("Hello Great Moyi Billiards!")) && <a className="btn btn-ink" href={whatsappLink(s, t("Hello Great Moyi Billiards!"))} target="_blank" rel="noreferrer"><FaWhatsapp aria-hidden="true" /> {t("Chat on WhatsApp")}</a>}
+            {s.phone && <a className="btn btn-call" href={telLink(s.phone)}><FaPhoneAlt aria-hidden="true" /> {t("Call us")}</a>}
+            {whatsappLink(s, t("Hello Great Moyi Billiards!")) && <a className="btn btn-whatsapp" href={whatsappLink(s, t("Hello Great Moyi Billiards!"))} target="_blank" rel="noreferrer"><FaWhatsapp aria-hidden="true" /> {t("Chat on WhatsApp")}</a>}
           </div>
           <iframe
             className="map"

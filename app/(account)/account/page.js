@@ -1,6 +1,7 @@
 import Link from "next/link";
+import { FaPhoneAlt } from "react-icons/fa";
 import {
-  FiAlertCircle, FiArrowRight, FiCalendar, FiCheckCircle, FiCreditCard, FiMail, FiMapPin, FiMessageCircle, FiPackage, FiPhone, FiSettings, FiShoppingBag, FiTool, FiUser,
+  FiAlertCircle, FiArrowRight, FiCalendar, FiCheckCircle, FiCreditCard, FiMail, FiMapPin, FiMessageCircle, FiPackage, FiSettings, FiShoppingBag, FiTool, FiUser,
 } from "react-icons/fi";
 import RecordList, { titleOf, trackHref } from "./records";
 import { loadAccount } from "./data";
@@ -117,7 +118,7 @@ export default async function AccountPage() {
             </div>
             <ul className="acc-facts">
               <li><FiUser aria-hidden="true" /> {name}</li>
-              <li><FiPhone aria-hidden="true" /> +{user.phone}</li>
+              <li><FaPhoneAlt aria-hidden="true" className="ic-phone" /> +{user.phone}</li>
               <li><FiMail aria-hidden="true" /> {user.email || <span className="muted">{t("No email added")}</span>}</li>
             </ul>
           </section>

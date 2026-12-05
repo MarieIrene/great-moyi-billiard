@@ -305,4 +305,15 @@ html[data-switching] main { opacity: .55; pointer-events: none; }
 .side-actions .btn { width: 100%; min-height: 48px; }
 .side-foot { display: grid; gap: 0.7rem; margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--line); }
 .side-pref { display: flex; align-items: center; justify-content: space-between; gap: 1rem; color: var(--muted); font-size: 0.92rem; }
-.side-phone { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 650; color: var(--gold-ink); }
+.side-phone { display: inline-flex; align-items: center; gap: 0.6rem; font-weight: 650; color: var(--primary); }
+
+/* Contact icons in their usual colours: blue call, green WhatsApp, orange email, red map pin. */
+.brand-ic { display: inline-grid; place-items: center; flex: none; width: 30px; height: 30px; border-radius: 50%; color: #fff; font-size: 0.85rem; }
+.brand-ic-phone { background: #1a73e8; }
+.brand-ic-whatsapp { background: #25d366; font-size: 1rem; }
+.brand-ic-mail { background: #f57c00; }
+.brand-ic-map { background: #ea4335; }
+.brand-ic-clock { background: var(--gold-grad); color: var(--on-gold); font-size: 0.95rem; }
+.btn-call { background: #1a73e8; color: #fff; border-color: #1765cc; box-shadow: 0 2px 8px rgb(26 115 232 / 0.3); }
+.btn-whatsapp { background: #25d366; color: #fff; border-color: #1ebe5b; box-shadow: 0 2px 8px rgb(37 211 102 / 0.3); }
+.btn-call:hover, .btn-whatsapp:hover { filter: brightness(1.06); }

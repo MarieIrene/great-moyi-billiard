@@ -7,13 +7,25 @@ const accountLabel = (c) => (!c.account ? "No account" : c.account.blocked ? "Bl
 
 function AccountPanel({ account, onClose }) {
   const { run, busy, error, done } = useAction();
-  const [password, setPassword] = useState("");
+  const [link, setLink] = useState("");
+  const [copied, setCopied] = useState(false);
   const url = `/api/admin/accounts/${account.id}`;
 
-  async function reset() {
-    if (!window.confirm(`Give ${account.name} a new password? The old one will stop working.`)) return;
-    const data = await run(url, "PATCH", { action: "password" }, "New password created");
-    if (data) setPassword(data.password);
+  async function makeLink() {
+    const data = await run(url, "PATCH", { action: "resetLink" }, "Reset link created");
+    if (data?.link) {
+      setLink(data.link);
+      setCopied(false);
+    }
+  }
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(link);
+      setCopied(true);
+    } catch {
+      window.prompt("Copy this link:", link);
+    }
   }
 
   async function remove() {
@@ -28,19 +40,23 @@ function AccountPanel({ account, onClose }) {
         {account.email && <div><dt>Email</dt><dd>{account.email}</dd></div>}
         <div><dt>Created</dt><dd>{formatWhen(account.createdAt)}</dd></div>
         <div><dt>Account</dt><dd>{account.blocked ? "Blocked: cannot log in" : "Active"}</dd></div>
+        {account.resetAskedAt && <div><dt>New password</dt><dd>Asked {formatWhen(account.resetAskedAt)}</dd></div>}
       </dl>
       <div className="form">
         <h3>Forgotten password</h3>
-        <p className="muted">Create a new password and send it only to the phone number above. Phone numbers are not checked when people sign up, so call first to confirm who you are speaking to.</p>
-        {password && (
+        <p className="muted">Create a one-time link that lets the customer choose a new password. Send it only to the phone number above: phone numbers are not checked at sign-up, so call first if you are unsure who asked.</p>
+        {link && (
           <div className="notice notice-ok">
-            <p>New password: <b className="new-password">{password}</b></p>
-            <p className="small">It is shown only once. Ask the customer to change it after logging in.</p>
-            <div className="actions"><ContactButtons phone={account.phone} label="Send on WhatsApp" text={`Hello ${account.name}, your new Great Moyi Billiards password is: ${password}\nPlease log in and change it in My account.`} /></div>
+            <p>Reset link (works once, for 24 hours):</p>
+            <p className="small reset-link">{link}</p>
+            <div className="actions">
+              <ContactButtons phone={account.phone} label="Send on WhatsApp" text={`Hello ${account.firstName || account.name}, open this link to choose a new Great Moyi Billiards password:\n${link}\n\nMuraho, fungura iyi link uhitemo ijambobanga rishya:\n${link}`} />
+              <button type="button" className="btn btn-line btn-sm" onClick={copy}>{copied ? "Copied" : "Copy link"}</button>
+            </div>
           </div>
         )}
         <div className="actions">
-          <button className="btn btn-gold" disabled={busy} onClick={reset}>Create new password</button>
+          <button className="btn btn-gold" disabled={busy} onClick={makeLink}>Create reset link</button>
           <button className="btn btn-line" disabled={busy} onClick={() => run(url, "PATCH", { blocked: !account.blocked }, account.blocked ? "Account unblocked" : "Account blocked")}>
             {account.blocked ? "Unblock account" : "Block account"}
           </button>
@@ -66,7 +82,7 @@ export default function Customers({ customers }) {
     <>
       <PageTitle title="Customers"><ExportButton name="customers" rows={rows} /></PageTitle>
       <div className="admin-filters"><SearchBox value={query} onChange={setQuery} /></div>
-      {shown.length === 0 ? <p className="card muted">No customers here. People appear after they create an account, order, book or send a message.</p> : (
+      {shown.length === 0 ? <p className="card muted">No customers here. People appear after they sign up, order, book or send a message.</p> : (
         <table className="records">
           <thead><tr><th>Customer</th><th>Account</th><th>Orders</th><th>Bookings</th><th>Total paid</th><th>Last contact</th><th>Contact</th></tr></thead>
           <tbody>
@@ -75,6 +91,7 @@ export default function Customers({ customers }) {
                 <td><b>{c.name}</b><span className="small muted">{[`+${c.phone}`, c.location].filter(Boolean).join(", ")}</span></td>
                 <td data-label="Account">
                   {c.account ? <button className="row-open" onClick={() => setOpenId(c.account.id)} aria-label={`Manage ${c.account.name}'s account`}>{c.account.blocked ? "Blocked" : "Manage"}</button> : <span className="muted">No account</span>}
+                  {c.account?.resetAskedAt && <span className="status status-new">Wants a new password</span>}
                 </td>
                 <td data-label="Orders">{c.orders}</td>
                 <td data-label="Bookings">{c.bookings}</td>

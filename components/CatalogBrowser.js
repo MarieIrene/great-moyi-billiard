@@ -5,8 +5,10 @@ import ProductCard from "./ProductCard";
 import ContactLink from "./ContactLink";
 import { categories } from "@/lib/site";
 import { bySize, isAvailable } from "@/lib/format";
+import { useT } from "./Prefs";
 
 export default function CatalogBrowser({ products, initialCategory = "all" }) {
+  const t = useT();
   const [category, setCategory] = useState(initialCategory);
   const [q, setQ] = useState("");
   const [size, setSize] = useState("");
@@ -33,36 +35,36 @@ export default function CatalogBrowser({ products, initialCategory = "all" }) {
   return (
     <>
       <div className="filters">
-        <div className="filter-tabs" role="group" aria-label="Category">
+        <div className="filter-tabs" role="group" aria-label={t("Category")}>
           {[{ id: "all", label: "Everything" }, ...categories].map((c) => (
-            <button key={c.id} aria-pressed={category === c.id} onClick={() => setCategory(c.id)}>{c.label}</button>
+            <button key={c.id} aria-pressed={category === c.id} onClick={() => setCategory(c.id)}>{t(c.label)}</button>
           ))}
         </div>
         <div className="filter-tools">
           <label className="search">
             <FiSearch aria-hidden="true" />
-            <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search" aria-label="Search products" />
+            <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("Search")} aria-label={t("Search products")} />
           </label>
-          <select value={size} onChange={(e) => setSize(e.target.value)} aria-label="Size">
-            <option value="">Any size</option>
+          <select value={size} onChange={(e) => setSize(e.target.value)} aria-label={t("Size")}>
+            <option value="">{t("Any size")}</option>
             {sizes.map((s) => <option key={s}>{s}</option>)}
           </select>
-          <select value={sort} onChange={(e) => setSort(e.target.value)} aria-label="Sort by">
-            <option value="default">Our order</option>
-            <option value="low">Lowest price</option>
-            <option value="high">Highest price</option>
+          <select value={sort} onChange={(e) => setSort(e.target.value)} aria-label={t("Sort by")}>
+            <option value="default">{t("Our order")}</option>
+            <option value="low">{t("Lowest price")}</option>
+            <option value="high">{t("Highest price")}</option>
           </select>
         </div>
       </div>
-      <p className="small muted" aria-live="polite">{shown.length} {shown.length === 1 ? "product" : "products"}</p>
+      <p className="small muted" aria-live="polite">{t(shown.length === 1 ? "{n} product" : "{n} products", { n: shown.length })}</p>
       {shown.length > 0 ? (
         <div className="product-grid">{shown.map((p) => <ProductCard key={p.id} product={p} />)}</div>
       ) : (
         <div className="empty">
-          <p>Nothing matches these filters.</p>
+          <p>{t("Nothing matches these filters.")}</p>
           <div className="actions">
-            <button className="btn btn-ink" onClick={() => { setCategory("all"); setQ(""); setSize(""); }}>Show everything</button>
-            <ContactLink text="Hello, I am looking for a product I could not find on your website.">Ask us about it</ContactLink>
+            <button className="btn btn-ink" onClick={() => { setCategory("all"); setQ(""); setSize(""); }}>{t("Show everything")}</button>
+            <ContactLink>{t("Ask us about it")}</ContactLink>
           </div>
         </div>
       )}

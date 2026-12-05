@@ -1,16 +1,15 @@
 "use client";
 import Link from "next/link";
-import { FaWhatsapp } from "react-icons/fa";
-import { useSettings } from "./Providers";
-import { whatsappLink } from "@/lib/site";
+import { FiMessageCircle } from "react-icons/fi";
+import { useT } from "./Prefs";
 
-// Opens WhatsApp when a number is set in Admin → Settings, otherwise the contact page.
-export default function ContactLink({ text, className = "btn btn-line", children = "Ask on WhatsApp" }) {
-  const link = whatsappLink(useSettings(), text);
-  if (!link) return <Link href="/contact" className={className}>Contact us</Link>;
+// The "Contact us" button used around the site: it opens the contact page,
+// where people can call, write or send the form.
+export default function ContactLink({ className = "btn btn-line", children }) {
+  const t = useT();
   return (
-    <a href={link} className={className} target="_blank" rel="noreferrer">
-      <FaWhatsapp /> {children}
-    </a>
+    <Link href="/contact" className={className}>
+      <FiMessageCircle aria-hidden="true" /> {children ?? t("Contact us")}
+    </Link>
   );
 }

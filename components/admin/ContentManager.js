@@ -14,7 +14,7 @@ function ImageField({ value, onChange, onBusy }) {
     const file = e.target.files[0];
     e.target.value = "";
     if (!file) return;
-    if (file.size > 6 * 1024 * 1024) return setState("The photo must be smaller than 6 MB");
+    if (file.size > 4 * 1024 * 1024) return setState("The photo must be smaller than 4 MB");
     const body = new FormData();
     body.append("file", file);
     setState("Uploading…");
@@ -35,7 +35,7 @@ function ImageField({ value, onChange, onBusy }) {
     <div className="image-field">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       {value && <img src={value} alt="Current photo" />}
-      <label>{value ? "Change the photo" : "Upload a photo"} (JPG, PNG or WebP, up to 6 MB)
+      <label>{value ? "Change the photo" : "Upload a photo"} (JPG, PNG or WebP, up to 4 MB)
         <input type="file" accept="image/jpeg,image/png,image/webp" onChange={upload} />
       </label>
       {value && <button type="button" className="text-btn danger" onClick={() => onChange("")}>Remove the photo</button>}

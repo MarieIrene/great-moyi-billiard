@@ -3,12 +3,12 @@ import { prisma } from "@/lib/prisma";
 import { IMAGE_TYPES, detectImage } from "@/lib/images";
 import { json, requireAdmin } from "@/lib/api";
 
-const MAX_BYTES = 6 * 1024 * 1024;
+const MAX_BYTES = 4 * 1024 * 1024;
 
 export async function POST(request) {
   const denied = await requireAdmin();
   if (denied) return denied;
-  const tooBig = () => json({ error: "The photo must be smaller than 6 MB" }, 413);
+  const tooBig = () => json({ error: "The photo must be smaller than 4 MB" }, 413);
   if (Number(request.headers.get("content-length")) > MAX_BYTES + 10000) return tooBig();
   const form = await request.formData().catch(() => null);
   const file = form?.get("file");

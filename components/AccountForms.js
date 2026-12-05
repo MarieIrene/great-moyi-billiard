@@ -66,7 +66,8 @@ export default function AccountForms({ user }) {
       </AccountForm>
       <AccountForm action="password" title={t("Change password")} done={t("Password changed. Your other devices are logged out.")} button={t("Change password")} clear className="account-card">
         <PasswordField name="current" label={t("Current password")} />
-        <PasswordField name="next" label={t("New password (at least 8 characters)")} isNew fresh />
+        <PasswordField name="next" label={t("New password (at least 8 characters)")} isNew fresh meter />
+        <PasswordField name="confirm" label={t("Confirm password")} isNew fresh matches="next" />
       </AccountForm>
     </>
   );

@@ -14,6 +14,7 @@ export async function POST(request) {
     return result.item ? json({ ok: true }) : reply(result);
   }
   if (body?.action === "password") {
+    if (body.confirm !== undefined && body.confirm !== body.next) return json({ error: "The two passwords are not the same" }, 400);
     const result = await changePassword(user, body.current, body.next);
     if (!result.item) return reply(result);
     // Other devices are logged out; this one stays logged in.

@@ -50,7 +50,6 @@
 .acc-hello h1 { margin: 0; font-size: clamp(1.8rem, 3.5vw, 2.5rem); }
 .acc-hello p { margin: 0.35rem 0 0; color: var(--muted); }
 .acc-hello .actions { margin: 0; }
-.acc-date { margin: 0 0 0.25rem !important; color: var(--gold-ink) !important; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
 .acc-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 
 .acc-grid { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(280px, 1fr); gap: 1.5rem; align-items: start; }
@@ -132,3 +131,11 @@
   .acc-hello .actions { width: 100%; }
 }
 @media print { .acc { display: block; } .acc-side, .acc-top { display: none; } }
+
+/* My profile */
+.acc-profile { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem 1.5rem; padding: clamp(1.25rem, 3vw, 1.75rem); border: 1px solid var(--line-gold); border-top: 4px solid var(--secondary); border-radius: var(--radius); background: radial-gradient(30rem 12rem at 0% 0%, color-mix(in srgb, var(--gold-light) 28%, transparent), transparent 70%), var(--surface); box-shadow: var(--shadow-sm); }
+.acc-profile-avatar { display: grid; place-items: center; flex: none; width: 84px; height: 84px; border-radius: 50%; background: var(--gold-grad); color: var(--on-gold); font-size: 1.9rem; font-weight: 800; box-shadow: 0 0 0 4px var(--surface), 0 0 0 5px var(--secondary); }
+.acc-profile h1 { margin: 0 0 0.5rem; font-size: clamp(1.6rem, 3vw, 2.2rem); }
+.acc-profile ul { display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; margin: 0; padding: 0; list-style: none; color: var(--muted); }
+.acc-profile li { display: flex; align-items: center; gap: 0.4rem; }
+.acc-profile svg { color: var(--gold-dark); }

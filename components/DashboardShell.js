@@ -3,7 +3,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
-  FiBriefcase, FiCalendar, FiGrid, FiHome, FiLogOut, FiMessageCircle, FiPackage, FiSettings, FiShoppingBag, FiShoppingCart, FiTool,
+  FiBriefcase, FiCalendar, FiGrid, FiHome, FiLogOut, FiMessageCircle, FiPackage, FiSettings, FiShoppingBag, FiShoppingCart, FiTool, FiUser,
 } from "react-icons/fi";
 import Logo from "./Logo";
 import { LanguageSwitch, ThemeToggle, useT } from "./Prefs";
@@ -14,6 +14,7 @@ const MINE = [
   ["/account", "Overview", FiGrid],
   ["/account/orders", "My orders", FiShoppingBag, "orders"],
   ["/account/bookings", "My bookings", FiCalendar, "bookings"],
+  ["/account/profile", "My profile", FiUser],
   ["/account/settings", "Settings", FiSettings],
 ];
 const SITE = [

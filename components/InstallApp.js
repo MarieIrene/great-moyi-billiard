@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { FiDownload, FiX } from "react-icons/fi";
 import { LogoImage } from "./Logo";
+import { useT } from "./Prefs";
 
 // Registers the service worker. The script that keeps the browser's install
 // prompt ready is in lib/pwa.js, added by the root layout.
@@ -32,7 +33,8 @@ function useInstall() {
 }
 
 // Opens the browser's own install prompt, or explains the steps when there is none.
-export function InstallButton({ className = "btn btn-line", children = "Install the app" }) {
+export function InstallButton({ className = "btn btn-line", children }) {
+  const t = useT();
   const { installed } = useInstall();
   const dialog = useRef(null);
   if (installed) return null;
@@ -47,20 +49,20 @@ export function InstallButton({ className = "btn btn-line", children = "Install 
 
   return (
     <>
-      <button type="button" className={className} onClick={install}><FiDownload /> {children}</button>
-      <dialog ref={dialog} className="install-help" aria-label="Install the app" onClick={(e) => e.target === dialog.current && dialog.current.close()}>
+      <button type="button" className={className} onClick={install}><FiDownload /> {children || t("Install the app")}</button>
+      <dialog ref={dialog} className="install-help" aria-label={t("Install the app")} onClick={(e) => e.target === dialog.current && dialog.current.close()}>
         <div>
           <div className="drawer-head">
-            <h2>Install the app</h2>
-            <button type="button" className="icon-btn" onClick={() => dialog.current.close()} aria-label="Close"><FiX /></button>
+            <h2>{t("Install the app")}</h2>
+            <button type="button" className="icon-btn" onClick={() => dialog.current.close()} aria-label={t("Close")}><FiX /></button>
           </div>
           <dl>
-            <dt>iPhone or iPad</dt>
-            <dd>Open this website in Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>.</dd>
+            <dt>{t("iPhone or iPad")}</dt>
+            <dd>{t("Open this website in Safari, tap Share, then Add to Home Screen.")}</dd>
             <dt>Android</dt>
-            <dd>Open this website in Chrome, tap the <b>three dots</b>, then <b>Install app</b> or <b>Add to Home screen</b>.</dd>
-            <dt>Computer</dt>
-            <dd>Open this website in Chrome or Edge, then click the <b>install icon</b> in the address bar.</dd>
+            <dd>{t("Open this website in Chrome, tap the three dots, then Install app or Add to Home screen.")}</dd>
+            <dt>{t("Computer")}</dt>
+            <dd>{t("Open this website in Chrome or Edge, then click the install icon in the address bar.")}</dd>
           </dl>
         </div>
       </dialog>
@@ -72,6 +74,7 @@ const KEY = "moyi-install-hidden";
 
 // A small invitation on the home page. Closing it hides it for 30 days.
 export default function InstallCard() {
+  const t = useT();
   const { installed, canPrompt, ios } = useInstall();
   const [show, setShow] = useState(false);
 
@@ -98,14 +101,14 @@ export default function InstallCard() {
 
   if (!show || installed || !(canPrompt || ios)) return null;
   return (
-    <aside className="install-card" aria-label="Install the app">
+    <aside className="install-card" aria-label={t("Install the app")}>
       <LogoImage />
       <div>
-        <b>Get the Moyi app</b>
-        <span className="small">Open us from your home screen.</span>
-        <InstallButton className="btn btn-gold btn-sm">Install</InstallButton>
+        <b>{t("Get the Moyi app")}</b>
+        <span className="small">{t("Open us from your home screen.")}</span>
+        <InstallButton className="btn btn-gold btn-sm">{t("Install")}</InstallButton>
       </div>
-      <button type="button" className="install-close" onClick={close} aria-label="Close"><FiX /></button>
+      <button type="button" className="install-close" onClick={close} aria-label={t("Close")}><FiX /></button>
     </aside>
   );
 }

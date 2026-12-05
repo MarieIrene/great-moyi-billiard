@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { FiArrowRight } from "react-icons/fi";
 import Ball, { Shine } from "./Ball";
+import { useT } from "./Prefs";
 
 // A 3D table that is put together as the visitor scrolls. Each part of the
 // table introduces the work the company does on it.
@@ -48,13 +49,13 @@ const LAYERS = [
   </>,
   <Slice key="cloth" z={10}>
     <rect x="3" y="3" width="94" height="50" rx="1" fill="var(--secondary)" />
-    <line x1="27" y1="5" x2="27" y2="51" stroke="var(--primary)" strokeWidth="0.35" strokeOpacity="0.6" />
-    <circle cx="64" cy="28" r="0.6" fill="var(--primary)" />
+    <line x1="27" y1="5" x2="27" y2="51" stroke="var(--ink)" strokeWidth="0.35" strokeOpacity="0.6" />
+    <circle cx="64" cy="28" r="0.6" fill="var(--ink)" />
   </Slice>,
   <>
     {range(5).map((i) => (
       <Slice key={i} z={10.2 + i * 0.6}>
-        <path d={RAILS} fillRule="evenodd" fill="var(--primary)" stroke="var(--secondary)" strokeWidth={i === 4 ? 0.7 : 0.25} />
+        <path d={RAILS} fillRule="evenodd" fill="var(--ink)" stroke="var(--secondary)" strokeWidth={i === 4 ? 0.7 : 0.25} />
         {POCKETS.map(([x, y]) => <circle key={`${x}-${y}`} cx={x} cy={y} r="3.4" fill="black" stroke="var(--secondary)" strokeWidth={i === 4 ? 0.6 : 0} />)}
         {i === 4 && [16, 27, 38, 62, 73, 84].map((x) => <g key={x} fill="var(--secondary)"><circle cx={x} cy="3" r="0.6" /><circle cx={x} cy="53" r="0.6" /></g>)}
       </Slice>
@@ -70,6 +71,7 @@ const LAYERS = [
 ];
 
 export default function TableStory() {
+  const t = useT();
   const list = useRef(null);
   const table = useRef(null);
   const [active, setActive] = useState(0);
@@ -106,7 +108,7 @@ export default function TableStory() {
   return (
     <section className="story">
       <div className="container">
-        <h2>We know every part of a pool table</h2>
+        <h2>{t("We know every part of a pool table")}</h2>
         <div className="story-grid">
           <div className="story-stage" aria-hidden="true">
             <div className="story-table" ref={table}>
@@ -117,15 +119,15 @@ export default function TableStory() {
             {STEPS.map((s, i) => (
               <li key={s.title} className={active === i ? "active" : ""}>
                 <div>
-                  <h3>{s.title}</h3>
-                  <p>{s.text}</p>
-                  <Link href={`/book?service=${s.service}`} className="link">{s.link} <FiArrowRight /></Link>
+                  <h3>{t(s.title)}</h3>
+                  <p>{t(s.text)}</p>
+                  <Link href={`/book?service=${s.service}`} className="link">{t(s.link)} <FiArrowRight /></Link>
                 </div>
               </li>
             ))}
           </ol>
         </div>
-        <div className="actions"><Link href="/services" className="btn btn-gold">See all services</Link></div>
+        <div className="actions"><Link href="/services" className="btn btn-gold">{t("See all services")}</Link></div>
       </div>
     </section>
   );

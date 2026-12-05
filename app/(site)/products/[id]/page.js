@@ -8,17 +8,18 @@ import { ReviewForm, ReviewList } from "@/components/Reviews";
 import { getProduct, getProducts, getPublicReviews } from "@/lib/db";
 import { isAvailable, priceLabel } from "@/lib/format";
 import { categories } from "@/lib/site";
+import { getT } from "@/lib/i18n-server";
 
 export async function generateMetadata({ params }) {
   const { id } = await params;
-  const product = await getProduct(id);
-  if (!product) return { title: "Product not found" };
-  return { title: product.name, description: `${product.summary} ${priceLabel(product)}.` };
+  const [product, t] = await Promise.all([getProduct(id), getT()]);
+  if (!product) return { title: t("Product not found") };
+  return { title: product.name, description: `${product.summary} ${priceLabel(product, t)}.` };
 }
 
 export default async function ProductPage({ params }) {
   const { id } = await params;
-  const [product, products, reviews] = await Promise.all([getProduct(id), getProducts(), getPublicReviews(id)]);
+  const [product, products, reviews, t] = await Promise.all([getProduct(id), getProducts(), getPublicReviews(id), getT()]);
   if (!product) notFound();
 
   const category = categories.find((c) => c.id === product.category);
@@ -27,17 +28,17 @@ export default async function ProductPage({ params }) {
 
   return (
     <div className="container product-page">
-      <nav className="crumbs" aria-label="Breadcrumb">
-        <Link href="/products">Shop</Link> <span aria-hidden="true">/</span>{" "}
-        <Link href={`/products?category=${product.category}`}>{category?.label}</Link>
+      <nav className="crumbs" aria-label={t("Breadcrumb")}>
+        <Link href="/products">{t("Shop")}</Link> <span aria-hidden="true">/</span>{" "}
+        <Link href={`/products?category=${product.category}`}>{category && t(category.label)}</Link>
       </nav>
       <div className="product-detail">
         <div className="product-visual product-visual-lg"><ProductArt product={product} /></div>
         <div>
           <h1>{product.name}</h1>
-          <p className={product.price == null ? "price price-lg price-ask" : "price price-lg"}>{priceLabel(product)}</p>
+          <p className={product.price == null ? "price price-lg price-ask" : "price price-lg"}>{priceLabel(product, t)}</p>
           <p className={available ? "stock" : "stock stock-out"}>
-            {available ? "Available. We confirm stock when you order." : "Out of stock. Ask us when it is coming back."}
+            {available ? t("Available. We confirm stock when you order.") : t("Out of stock. Ask us when it is coming back.")}
           </p>
           <p>{product.description || product.summary}</p>
           <AddToCart key={product.id} product={product} />
@@ -49,18 +50,18 @@ export default async function ProductPage({ params }) {
 
       <section className="section-tight two-col">
         <div>
-          <h2>Reviews</h2>
-          {reviews.length > 0 ? <ReviewList reviews={reviews} /> : <p className="muted">No reviews yet. If you own this product, be the first to write one.</p>}
+          <h2>{t("Reviews")}</h2>
+          {reviews.length > 0 ? <ReviewList reviews={reviews} /> : <p className="muted">{t("No reviews yet. If you own this product, be the first to write one.")}</p>}
         </div>
         <details className="disclosure">
-          <summary>Write a review</summary>
+          <summary>{t("Write a review")}</summary>
           <ReviewForm productId={product.id} />
         </details>
       </section>
 
       {related.length > 0 && (
         <section className="section-tight">
-          <h2>More in {category?.label.toLowerCase()}</h2>
+          <h2>{t("More in {category}", { category: category ? t(category.label).toLowerCase() : "" })}</h2>
           <div className="product-grid product-grid-4">{related.map((p) => <ProductCard key={p.id} product={p} />)}</div>
         </section>
       )}

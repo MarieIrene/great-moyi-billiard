@@ -19,11 +19,11 @@ const POCKETS = [[30, 30], [200, 24], [370, 30], [30, 210], [200, 216], [370, 21
 // Inside a .product-card, hovering makes the cue play a shot (see billiards.css).
 export default function TableArt({ label = "Pool table", layout = 0, cloth = "dark", text = "", payBox = false }) {
   const gold = cloth === "gold";
-  const mark = gold ? "var(--primary)" : "var(--secondary)";
+  const mark = gold ? "var(--ink)" : "var(--secondary)";
   const balls = text ? [] : LAYOUTS[layout % LAYOUTS.length];
   return (
     <svg viewBox="0 0 400 240" role="img" aria-label={label} className="table-art">
-      <rect x="4" y="4" width="392" height="232" rx="26" fill="var(--primary)" stroke="var(--secondary)" strokeWidth="3" />
+      <rect x="4" y="4" width="392" height="232" rx="26" fill="var(--ink)" stroke="var(--secondary)" strokeWidth="3" />
       <rect x="11" y="11" width="378" height="218" rx="20" fill="none" stroke="var(--secondary)" strokeOpacity="0.35" />
       <rect x="28" y="28" width="344" height="184" rx="4" fill={gold ? "var(--secondary)" : "var(--cloth)"} />
       <rect x="28" y="28" width="344" height="184" rx="4" fill="none" stroke="black" strokeOpacity="0.3" strokeWidth="6" />
@@ -39,7 +39,7 @@ export default function TableArt({ label = "Pool table", layout = 0, cloth = "da
       {POCKETS.map(([x, y]) => <circle key={`${x}-${y}`} cx={x} cy={y} r="12" fill="black" stroke="var(--secondary)" strokeWidth="2" />)}
       {payBox && (
         <g transform="translate(178 190)">
-          <rect width="44" height="44" rx="7" fill="var(--primary)" stroke="var(--secondary)" strokeWidth="2.5" />
+          <rect width="44" height="44" rx="7" fill="var(--ink)" stroke="var(--secondary)" strokeWidth="2.5" />
           <rect x="19" y="8" width="6" height="17" rx="3" fill="var(--secondary)" />
           <rect x="11" y="31" width="22" height="5" rx="2.5" fill="white" />
         </g>
@@ -59,7 +59,7 @@ export default function TableArt({ label = "Pool table", layout = 0, cloth = "da
           <g transform="translate(112 120)"><g className="art-white"><Ball n={0} r={R} /></g></g>
           <g className="art-cue" strokeLinecap="round">
             <line x1="-30" y1="120" x2="97" y2="120" stroke="white" strokeWidth="4" />
-            <line x1="-30" y1="120" x2="34" y2="120" stroke={gold ? "var(--primary)" : "var(--secondary)"} strokeWidth="6" />
+            <line x1="-30" y1="120" x2="34" y2="120" stroke={gold ? "var(--ink)" : "var(--secondary)"} strokeWidth="6" />
           </g>
         </>
       )}

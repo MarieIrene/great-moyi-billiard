@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { formatRWF } from "@/lib/format";
+import { useT } from "./Prefs";
 
 export function Choice({ legend, name, options, value, onChange }) {
   return (
@@ -22,6 +23,7 @@ export function Choice({ legend, name, options, value, onChange }) {
 }
 
 export default function EarningsCalculator() {
+  const t = useT();
   const [token, setToken] = useState(200);
   const [coins, setCoins] = useState(1);
   const [games, setGames] = useState(30);
@@ -32,22 +34,22 @@ export default function EarningsCalculator() {
   return (
     <div className="calc">
       <div className="calc-inputs">
-        <Choice legend="Token value (RWF)" name="token" options={[100, 200, 300]} value={token} onChange={setToken} />
-        <Choice legend="Coins per game" name="coins" options={[1, 2, 3]} value={coins} onChange={setCoins} />
+        <Choice legend={t("Token value (RWF)")} name="token" options={[100, 200, 300]} value={token} onChange={setToken} />
+        <Choice legend={t("Coins per game")} name="coins" options={[1, 2, 3]} value={coins} onChange={setCoins} />
         <label className="range">
-          <span>Games per day <b>{games}</b></span>
+          <span>{t("Games per day")} <b>{games}</b></span>
           <input type="range" min="5" max="120" step="5" value={games} onChange={(e) => setGames(Number(e.target.value))} />
         </label>
         <label className="range">
-          <span>Days open per week <b>{days}</b></span>
+          <span>{t("Days open per week")} <b>{days}</b></span>
           <input type="range" min="1" max="7" value={days} onChange={(e) => setDays(Number(e.target.value))} />
         </label>
       </div>
       <output className="calc-result">
-        <span>Players would pay about</span>
+        <span>{t("Players would pay about")}</span>
         <strong>{formatRWF(perMonth)}</strong>
-        <span>per month, or {formatRWF(perDay)} on each day you open</span>
-        <small>This is only an estimate, before your costs. Real results depend on your location and customers.</small>
+        <span>{t("per month, or {amount} on each day you open", { amount: formatRWF(perDay) })}</span>
+        <small>{t("This is only an estimate, before your costs. Real results depend on your location and customers.")}</small>
       </output>
     </div>
   );

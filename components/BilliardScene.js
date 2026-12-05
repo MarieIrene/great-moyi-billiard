@@ -35,7 +35,7 @@ const SCENES = {
   pot: (
     <>
       <clipPath id="above-table"><rect x="-50" y="-100" width="600" height="250" /></clipPath>
-      <ellipse cx="400" cy="150" rx="33" ry="8" fill="var(--primary)" stroke="var(--secondary)" strokeWidth="2.5" />
+      <ellipse cx="400" cy="150" rx="33" ry="8" fill="var(--ink)" stroke="var(--secondary)" strokeWidth="2.5" />
       <Cue />
       <Rolling x={110} n={0} className="pot-white" />
       <g clipPath="url(#above-table)"><Rolling x={270} n={8} className="pot-eight" /></g>

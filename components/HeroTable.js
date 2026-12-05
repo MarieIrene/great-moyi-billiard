@@ -1,6 +1,7 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { FiPause, FiPlay, FiRefreshCw } from "react-icons/fi";
+import { useT } from "./Prefs";
 import { CHAMPAGNE, GOLD_DARK, GOLD_LIGHT, PRIMARY, SECONDARY } from "@/lib/site";
 
 // A small playable pool table. It plays by itself until the visitor takes over.
@@ -276,12 +277,13 @@ function drawFlash(c, { pocket, at }, time) {
 }
 
 export default function HeroTable() {
+  const t = useT();
   const canvasRef = useRef(null);
   const logoRef = useRef(null);
   const game = useRef(null);
   const [demo, setDemo] = useState(false);
   const [potted, setPotted] = useState(0);
-  const [note, setNote] = useState("");
+  const [note, setNote] = useState(null);
 
   const draw = useCallback((time = performance.now()) => {
     const canvas = canvasRef.current;
@@ -315,7 +317,7 @@ export default function HeroTable() {
         const numbers = dropped.map((d) => d.n).filter(Boolean);
         if (numbers.length) {
           setPotted((p) => p + numbers.length);
-          setNote(`Potted: ${numbers.join(", ")}`);
+          setNote({ text: "Potted: {n}", vars: { n: numbers.join(", ") } });
         }
       }
       g.flashes = g.flashes.filter((f) => time - f.at < FLASH_MS);
@@ -325,9 +327,9 @@ export default function HeroTable() {
         const spot = { ...START };
         while (g.balls.some((b) => Math.hypot(b.x - spot.x, b.y - spot.y) < R * 2 + 2) && spot.y < H - RAIL - R * 3) spot.y += R;
         g.balls.unshift({ n: 0, ...spot, vx: 0, vy: 0 });
-        setNote("The white ball dropped. It is back on the line.");
+        setNote({ text: "The white ball dropped. It is back on the line." });
       }
-      if (!moving && g.balls.length === 1) setNote("Table cleared. Well played!");
+      if (!moving && g.balls.length === 1) setNote({ text: "Table cleared. Well played!" });
       g.frame = moving || g.flashes.length ? requestAnimationFrame(tick) : 0;
       draw(time);
     };
@@ -343,7 +345,7 @@ export default function HeroTable() {
       return draw();
     }
     g.striking = true;
-    setNote("");
+    setNote(null);
     const start = performance.now();
     const strike = (time) => {
       if (game.current !== g) return; // a new rack was started meanwhile
@@ -369,7 +371,7 @@ export default function HeroTable() {
     cancelAnimationFrame(game.current?.frame);
     game.current = newGame();
     setPotted(0);
-    setNote("");
+    setNote(null);
     draw();
   }, [draw]);
 
@@ -534,7 +536,7 @@ export default function HeroTable() {
     draw();
   }
 
-  const hint = "Your turn: pull back from the white ball, then let go.";
+  const hint = t("Your turn: pull back from the white ball, then let go.");
   return (
     <div className="hero-table">
       <div className="lamp" aria-hidden="true">
@@ -552,15 +554,15 @@ export default function HeroTable() {
         height={H}
         tabIndex={0}
         role="application"
-        aria-label="Playable pool table. Left and right arrows aim, up and down change the power, space takes the shot."
+        aria-label={t("Playable pool table. Left and right arrows aim, up and down change the power, space takes the shot.")}
         onKeyDown={onKeyDown}
       />
       <div className="hero-table-bar">
         {/* Not announced during the demo, so screen readers are not interrupted */}
-        <p aria-live={demo ? "off" : "polite"}>{demo ? hint : note || (potted ? `${potted} of 10 potted` : hint)}</p>
+        <p aria-live={demo ? "off" : "polite"}>{demo ? hint : note ? t(note.text, note.vars) : potted ? t("{n} of 10 potted", { n: potted }) : hint}</p>
         <div>
-          <button type="button" onClick={() => setDemo(!demo)}>{demo ? <><FiPause /> Pause</> : <><FiPlay /> Demo</>}</button>
-          <button type="button" onClick={reset}><FiRefreshCw /> New rack</button>
+          <button type="button" onClick={() => setDemo(!demo)}>{demo ? <><FiPause /> {t("Pause")}</> : <><FiPlay /> {t("Demo")}</>}</button>
+          <button type="button" onClick={reset}><FiRefreshCw /> {t("New rack")}</button>
         </div>
       </div>
     </div>

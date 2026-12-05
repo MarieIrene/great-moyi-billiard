@@ -4,20 +4,23 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { FiMinus, FiPlus, FiX } from "react-icons/fi";
 import { useCart } from "./Providers";
+import { useT } from "./Prefs";
 import ProductArt from "./ProductArt";
 import { fixedPrice, formatRWF, priceLabel } from "@/lib/format";
 
 export function Quantity({ value, onChange, min = 1, max = 99, label }) {
+  const t = useT();
   return (
     <div className="qty" role="group" aria-label={label}>
-      <button type="button" onClick={() => onChange(value - 1)} disabled={value <= min} aria-label="One less"><FiMinus /></button>
+      <button type="button" onClick={() => onChange(value - 1)} disabled={value <= min} aria-label={t("One less")}><FiMinus /></button>
       <output>{value}</output>
-      <button type="button" onClick={() => onChange(value + 1)} disabled={value >= max} aria-label="One more"><FiPlus /></button>
+      <button type="button" onClick={() => onChange(value + 1)} disabled={value >= max} aria-label={t("One more")}><FiPlus /></button>
     </div>
   );
 }
 
 export default function CartDrawer() {
+  const t = useT();
   const { items, open, setOpen, setQty } = useCart();
   const ref = useRef(null);
   const pathname = usePathname();
@@ -34,16 +37,16 @@ export default function CartDrawer() {
   const unpriced = items.some((i) => fixedPrice(i) == null);
 
   return (
-    <dialog ref={ref} className="drawer" aria-label="Your cart" onClose={() => setOpen(false)} onClick={(e) => e.target === ref.current && setOpen(false)}>
+    <dialog ref={ref} className="drawer" aria-label={t("Your cart")} onClose={() => setOpen(false)} onClick={(e) => e.target === ref.current && setOpen(false)}>
       <div className="drawer-inner">
         <div className="drawer-head">
-          <h2>Your cart</h2>
-          <button className="icon-btn" onClick={() => setOpen(false)} aria-label="Close cart"><FiX /></button>
+          <h2>{t("Your cart")}</h2>
+          <button className="icon-btn" onClick={() => setOpen(false)} aria-label={t("Close cart")}><FiX /></button>
         </div>
         {items.length === 0 ? (
           <div className="drawer-empty">
-            <p>Your cart is empty.</p>
-            <Link href="/products" className="btn btn-ink" onClick={() => setOpen(false)}>Browse the shop</Link>
+            <p>{t("Your cart is empty.")}</p>
+            <Link href="/products" className="btn btn-ink" onClick={() => setOpen(false)}>{t("Browse the shop")}</Link>
           </div>
         ) : (
           <>
@@ -53,21 +56,21 @@ export default function CartDrawer() {
                   <div className="cart-thumb"><ProductArt product={i} /></div>
                   <div>
                     <Link href={`/products/${i.id}`} onClick={() => setOpen(false)}><b>{i.name}</b></Link>
-                    <p className="small muted">{[i.size, priceLabel(i)].filter(Boolean).join(" · ")}</p>
+                    <p className="small muted">{[i.size, priceLabel(i, t)].filter(Boolean).join(" · ")}</p>
                     <div className="cart-line-tools">
-                      <Quantity value={i.qty} onChange={(q) => setQty(i, q)} label={`Quantity of ${i.name}`} />
-                      <button className="text-btn" onClick={() => setQty(i, 0)}>Remove</button>
+                      <Quantity value={i.qty} onChange={(q) => setQty(i, q)} label={t("Quantity of {name}", { name: i.name })} />
+                      <button className="text-btn" onClick={() => setQty(i, 0)}>{t("Remove")}</button>
                     </div>
                   </div>
                 </li>
               ))}
             </ul>
             <div className="drawer-foot">
-              {known > 0 && <p className="sum-row"><span>{unpriced ? "Items with a set price" : "Subtotal"}</span><b>{formatRWF(known)}</b></p>}
+              {known > 0 && <p className="sum-row"><span>{unpriced ? t("Items with a set price") : t("Subtotal")}</span><b>{formatRWF(known)}</b></p>}
               <p className="small muted">
-                {unpriced ? "We will confirm the other prices before you pay." : "Delivery is confirmed before you pay."}
+                {unpriced ? t("We will confirm the other prices before you pay.") : t("Delivery is confirmed before you pay.")}
               </p>
-              <Link href="/checkout" className="btn btn-gold btn-block" onClick={() => setOpen(false)}>Continue to order</Link>
+              <Link href="/checkout" className="btn btn-gold btn-block" onClick={() => setOpen(false)}>{t("Continue to order")}</Link>
             </div>
           </>
         )}

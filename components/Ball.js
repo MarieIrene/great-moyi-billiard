@@ -1,9 +1,9 @@
 // One billiard ball for any SVG, drawn around its own centre (0, 0).
 // 0 is the white ball, 8 is the 8-ball, odd numbers are solid and even numbers are striped.
 export default function Ball({ n = 8, r = 20, onGold = false }) {
-  const colour = onGold ? "var(--primary)" : "var(--secondary)";
+  const colour = onGold ? "var(--ink)" : "var(--secondary)";
   const striped = n !== 8 && n !== 0 && n % 2 === 0;
-  const fill = n === 8 ? "var(--primary)" : n === 0 || striped ? "white" : colour;
+  const fill = n === 8 ? "var(--ink)" : n === 0 || striped ? "white" : colour;
   const half = r * 0.82;
   const edge = Math.sqrt(r * r - (r * 0.5) ** 2);
   return (
@@ -20,7 +20,7 @@ export default function Ball({ n = 8, r = 20, onGold = false }) {
       {n > 0 && (
         <>
           <circle r={r * 0.48} fill="white" />
-          <text y={r * 0.2} textAnchor="middle" fontSize={r * 0.58} fontWeight="800" fill="var(--primary)">{n}</text>
+          <text y={r * 0.2} textAnchor="middle" fontSize={r * 0.58} fontWeight="800" fill="var(--ink)">{n}</text>
         </>
       )}
       {n === 0 && <circle cx={half * 0.55} cy={-half * 0.2} r={r * 0.1} fill="var(--secondary)" />}

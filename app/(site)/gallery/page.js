@@ -1,15 +1,19 @@
 import PageHead from "@/components/PageHead";
 import { getGallery } from "@/lib/db";
+import { getT } from "@/lib/i18n-server";
 
-export const metadata = { title: "Gallery" };
+export async function generateMetadata() {
+  const t = await getT();
+  return { title: t("Gallery") };
+}
 
 export default async function GalleryPage() {
-  const photos = await getGallery();
+  const [photos, t] = await Promise.all([getGallery(), getT()]);
   return (
     <>
-      <PageHead title="Gallery" scene="rack">Our tables and our work.</PageHead>
+      <PageHead title={t("Gallery")} scene="rack">{t("Our tables and our work.")}</PageHead>
       <section className="section-tight container">
-        {photos.length === 0 && <p className="muted">Photos are coming soon.</p>}
+        {photos.length === 0 && <p className="muted">{t("Photos are coming soon.")}</p>}
         <div className="gallery">
           {photos.map((p) => (
             <figure key={p.id}>

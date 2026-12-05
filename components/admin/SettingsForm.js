@@ -13,7 +13,7 @@ const SECTIONS = [
     ["mapQuery", "Place to show on the map"],
     ["announcement", "Message at the top of the website"],
   ]],
-  ["MoMo payment", "Customers see this on the Track page after you confirm their order or booking.", [
+  ["MoMo payment", "Customers see this on the Track page when they pay for an order or booking.", [
     ["momoCode", "MoMo number or merchant code"],
     ["momoName", "Name customers see when they pay"],
   ]],
@@ -58,13 +58,6 @@ export default function SettingsForm({ settings }) {
             </div>
           </section>
         ))}
-        <section className="card form">
-          <div><h2>Customer accounts</h2><p className="muted">Everyone can look around, design a table and send messages without an account.</p></div>
-          <label className="check">
-            <input type="checkbox" checked={form.requireLogin} onChange={(e) => setForm({ ...form, requireLogin: e.target.checked })} />
-            Customers must log in to order or book
-          </label>
-        </section>
         <div className="settings-save">
           <button className="btn btn-gold" disabled={busy}>{busy ? "Saving…" : "Save settings"}</button>
           <Feedback error={error} done={done} />

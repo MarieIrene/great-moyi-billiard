@@ -44,13 +44,14 @@ export default function Providers({ settings, user, children }) {
     }
   }, [items, ready]);
 
-  const add = useCallback((line) => {
+  // open: false adds without opening the cart (for "Order now", which goes to checkout).
+  const add = useCallback((line, { open: show = true } = {}) => {
     setItems((list) =>
       list.some((i) => sameLine(i, line))
         ? list.map((i) => (sameLine(i, line) ? { ...i, qty: Math.min(99, i.qty + line.qty) } : i))
         : [...list, line]
     );
-    setOpen(true);
+    if (show) setOpen(true);
   }, []);
 
   const setQty = useCallback((line, qty) => {

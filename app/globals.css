@@ -204,6 +204,7 @@ legend { padding: 0; }
 /* Order totals and details */
 .sum-row { display: flex; justify-content: space-between; gap: 1rem; margin: 0 0 0.55rem; }
 .sum-row > :last-child { text-align: right; flex: none; font-variant-numeric: tabular-nums; }
+.sum-total { margin-top: 0.4rem; padding-top: 0.6rem; border-top: 1px solid var(--line-gold); font-size: 1.1rem; }
 .sum-total { padding-top: 0.7rem; border-top: 1px solid var(--line); font-size: 1.15rem; font-weight: 700; }
 .facts { margin: 0 0 1.4rem; }
 .facts > div { display: grid; grid-template-columns: minmax(100px, 34%) 1fr; gap: 1rem; padding: 0.65rem 0; border-bottom: 1px solid var(--line); }

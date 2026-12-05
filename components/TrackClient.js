@@ -152,7 +152,7 @@ export default function TrackClient({ initialRef = "", isNew = false }) {
       {isNew && initialRef && (
         <div className="notice notice-ok" role="status">
           <h2>{t("Thank you, we have received your request.")}</h2>
-          <p>{t("Your reference is")} <b className="ref">{initialRef}</b>. {isCustomer ? <>{t("You can find it at any time in")} <Link href="/account" className="link">{t("My dashboard")}</Link>.</> : t("Keep it: you need it with your phone number to come back to this page.")} {t("Our team will contact you to confirm.")}</p>
+          <p>{t("Your reference is")} <b className="ref">{initialRef}</b>. {isCustomer ? <>{t("You can find it at any time in")} <Link href="/account" className="link">{t("My dashboard")}</Link>.</> : t("Keep it: you need it with your phone number to come back to this page.")} {record?.canPay && record.paymentStatus === "unpaid" ? <b>{t("You can pay now, below.")}</b> : t("Our team will contact you to confirm.")}</p>
         </div>
       )}
 

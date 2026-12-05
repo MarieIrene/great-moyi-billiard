@@ -5,7 +5,6 @@ import { useRouter } from "next/navigation";
 import { useCart, useSettings, useUser } from "./Providers";
 import { Quantity } from "./CartDrawer";
 import { Choice } from "./EarningsCalculator";
-import LoginPrompt from "./LoginPrompt";
 import ContactFields from "./ContactFields";
 import { useT } from "./Prefs";
 import { rememberRef, send } from "@/lib/client";
@@ -65,11 +64,6 @@ export default function CheckoutForm({ products }) {
 
   return (
     <div className="two-col">
-      {settings.requireLogin && !user ? (
-        <LoginPrompt title={t("Log in to send your order")} next="/checkout">
-          {t("Your cart is saved and will be here when you come back. An account is free and takes less than a minute.")}
-        </LoginPrompt>
-      ) : (
       <form className="form" onSubmit={onSubmit}>
         <h2>{t("Your details")}</h2>
         <ContactFields />
@@ -87,10 +81,9 @@ export default function CheckoutForm({ products }) {
         )}
         <label>{t("Notes (optional)")}<textarea name="note" rows={3} maxLength={1000} placeholder={t("Colour, logo, or the best time to call")} /></label>
         {error && <p className="form-error" role="alert">{error}</p>}
-        <button className="btn btn-gold btn-lg" disabled={blocked || state === "sending"}>{state === "sending" ? <><span className="btn-spinner" aria-hidden="true" />{t("Sending…")}</> : t("Send order")}</button>
-        <p className="small muted">{t("You pay nothing now. By sending this order you accept our")} <Link href="/terms" className="link">{t("terms")}</Link>.</p>
+        <button className="btn btn-gold btn-lg" disabled={blocked || state === "sending"}>{state === "sending" ? <><span className="btn-spinner" aria-hidden="true" />{t("Sending…")}</> : unpriced ? t("Send order") : t("Send order and pay")}</button>
+        <p className="small muted">{unpriced ? t("Some prices still need confirming: we send you the total, then you pay.") : t("Next you pay with Mobile Money on your order page.")} {t("By sending this order you accept our")} <Link href="/terms" className="link">{t("terms")}</Link>.</p>
       </form>
-      )}
 
       <aside className="summary">
         <h2>{t("Your order")}</h2>
@@ -111,8 +104,9 @@ export default function CheckoutForm({ products }) {
         </ul>
         {known > 0 && <p className="sum-row"><span>{unpriced ? t("Items with a set price") : t("Subtotal")}</span><b>{formatRWF(known)}</b></p>}
         {unpriced && <p className="sum-row"><span>{t("Other items")}</span><span>{t("We will confirm")}</span></p>}
-        <p className="sum-row"><span>{fulfilment === "pickup" ? t("Pickup") : t("Delivery")}</span><span>{fulfilment === "pickup" ? t("Free") : t("We will confirm")}</span></p>
-        <p className="small muted">{t("We check stock and confirm your total first. Then you pay with Mobile Money.")}</p>
+        <p className="sum-row"><span>{fulfilment === "pickup" ? t("Pickup") : t("Delivery")}</span><span>{fulfilment === "pickup" ? t("Free") : t("Free in our service areas")}</span></p>
+        {known > 0 && !unpriced && <p className="sum-row sum-total"><span>{t("Total to pay")}</span><b>{formatRWF(known)}</b></p>}
+        <p className="small muted">{unpriced ? t("We check stock and confirm your total first. Then you pay with Mobile Money.") : t("You pay with Mobile Money right after sending the order.")}</p>
       </aside>
     </div>
   );

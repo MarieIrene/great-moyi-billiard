@@ -14,7 +14,7 @@ export default async function OrdersPage() {
   return (
     <div className="acc-page">
       <div className="acc-hello">
-        <div><h1>{t("My orders")}</h1><p>{t("Follow each order, pay once it is confirmed, or ask us about it.")}</p></div>
+        <div><h1>{t("My orders")}</h1><p>{t("Follow each order, pay for it, or ask us about it.")}</p></div>
         <div className="actions"><Link href="/products" className="btn btn-gold">{t("Browse the shop")}</Link></div>
       </div>
       {orders.length === 0 ? <p className="notice">{t("You have no orders yet.")}</p> : <RecordList list={orders} t={t} lang={lang} />}

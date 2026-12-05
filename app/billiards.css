@@ -48,7 +48,7 @@
 @media (max-width: 820px) {
   .scroll-ball svg { width: 18px; height: 18px; }
   .story-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
-  .story-stage { top: 101px; z-index: 2; height: 40vh; margin-inline: -20px; background-color: rgb(248 246 241 / 0.92); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .story-stage { top: 101px; z-index: 2; height: 40vh; margin-inline: -20px; background-color: color-mix(in srgb, var(--soft) 92%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
   .story-table { --size: min(66vw, 42vh); }
   .story-steps li { min-height: 58vh; align-items: start; padding-top: 2rem; }
   .story-steps li:last-child { min-height: 42vh; }
@@ -94,7 +94,7 @@
 
   /* Content moves into place as it scrolls into view, in browsers that support it. */
   @supports (animation-timeline: view()) {
-    .product-card, .service-card, .steps li, .review, .gallery figure, .calc, .home-designer > *, .visit .container > * {
+    .product-card, .service-card, .steps li, .review, .gallery figure, .calc, .visit .container > * {
       animation: rise linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 70%;

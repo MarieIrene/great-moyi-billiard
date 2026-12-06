@@ -18,7 +18,39 @@ function strength(value) {
 }
 const LEVELS = ["", "Weak", "Fair", "Good", "Strong"];
 
-// "fresh" is for new passwords: browsers must not fill in a saved password there.
+// Browsers fill in saved logins on their own. "on" empties anything the visitor
+// did not type themselves, so login boxes always start empty.
+function useNoAutofill(input, on, onClear = () => {}) {
+  const clear = () => {
+    const el = input.current;
+    if (el && !el.dataset.typed && el.value) {
+      el.value = "";
+      onClear();
+    }
+  };
+  useEffect(() => {
+    if (!on) return;
+    const timers = [100, 500, 1500, 3000].map((ms) => setTimeout(() => {
+      if (document.activeElement !== input.current) clear();
+    }, ms));
+    return () => timers.forEach(clearTimeout);
+  }, [on]);
+  return {
+    onInput: (e) => { e.currentTarget.dataset.typed = "1"; },
+    // Browsers mark filled-in fields with :-webkit-autofill; the CSS starts a tiny animation we can hear.
+    onAnimationStart: (e) => on && e.animationName === "autofill-seen" && clear(),
+  };
+}
+
+// A text box that starts empty even when the browser has a saved login.
+function FreshInput(props) {
+  const input = useRef(null);
+  const [locked, setLocked] = useState(true);
+  const autofill = useNoAutofill(input, true);
+  return <input ref={input} {...props} className="fresh-pass" readOnly={locked} onFocus={() => setLocked(false)} onPointerDown={() => setLocked(false)} {...autofill} />;
+}
+
+// "fresh": browsers must not fill in a saved password there.
 // "meter" shows how strong the password is; "matches" names the field it must be equal to.
 export function PasswordField({ label, name = "password", isNew = false, fresh = false, meter = false, matches = "" }) {
   const t = useT();
@@ -29,26 +61,11 @@ export function PasswordField({ label, name = "password", isNew = false, fresh =
   const [match, setMatch] = useState(null); // null: not checked yet
   const input = useRef(null);
 
-  // Clears anything the visitor did not type themselves (a saved password filled in by the browser).
-  const clearFilled = () => {
-    const el = input.current;
-    if (el && !el.dataset.typed && el.value) {
-      el.value = "";
-      setValue("");
-    }
-  };
-
-  useEffect(() => {
-    if (!fresh) return;
-    const timers = [100, 500, 1500, 3000].map((ms) => setTimeout(() => {
-      if (document.activeElement !== input.current) clearFilled();
-    }, ms));
-    return () => timers.forEach(clearTimeout);
-  }, [fresh]);
+  const autofill = useNoAutofill(input, fresh, () => setValue(""));
 
   function onInput(e) {
     const el = e.currentTarget;
-    el.dataset.typed = "1";
+    autofill.onInput(e);
     setValue(el.value);
     if (matches) {
       const other = el.form?.elements[matches]?.value || "";
@@ -80,7 +97,7 @@ export function PasswordField({ label, name = "password", isNew = false, fresh =
             onKeyUp={onKey}
             onBlur={() => setCaps(false)}
             // Browsers mark filled-in fields with :-webkit-autofill; the CSS starts a tiny animation we can hear.
-            onAnimationStart={(e) => fresh && e.animationName === "autofill-seen" && clearFilled()}
+            onAnimationStart={autofill.onAnimationStart}
             aria-describedby={`${name}-help`}
           />
         </label>
@@ -135,7 +152,7 @@ export default function AuthForm({ mode = "login", next = "" }) {
   }
 
   return (
-    <form className="form auth-form" onSubmit={onSubmit} autoComplete={isNew ? "off" : "on"}>
+    <form className="form auth-form" onSubmit={onSubmit} autoComplete="off">
       {mode === "staff" ? <h1>{t("Staff login")}</h1> : (
         <nav className="auth-tabs" aria-label={t("Account")}>
           <Link href={`/login${query}`} replace aria-current={isNew ? undefined : "page"}>{t("Log in")}</Link>
@@ -143,9 +160,9 @@ export default function AuthForm({ mode = "login", next = "" }) {
         </nav>
       )}
       {isNew && <ContactFields signUp />}
-      {mode === "login" && <label>{t("Phone number or email")}<input name="login" required maxLength={120} autoComplete="username" /></label>}
-      {mode === "staff" && <label>{t("Email")}<input name="login" type="email" required maxLength={120} autoComplete="username" /></label>}
-      <PasswordField label={isNew ? t("Password (at least 8 characters)") : t("Password")} isNew={isNew} fresh={isNew} meter={isNew} />
+      {mode === "login" && <label>{t("Phone number or email")}<FreshInput name="login" required maxLength={120} autoComplete="username" /></label>}
+      {mode === "staff" && <label>{t("Email")}<FreshInput name="login" type="email" required maxLength={120} autoComplete="username" /></label>}
+      <PasswordField label={isNew ? t("Password (at least 8 characters)") : t("Password")} isNew={isNew} fresh meter={isNew} />
       {isNew && <PasswordField name="confirm" label={t("Confirm password")} isNew fresh matches="password" />}
       {mode === "login" && <Link href="/forgot-password" className="link auth-forgot">{t("Forgot your password?")}</Link>}
       {error && <p className="form-error" role="alert">{error}</p>}

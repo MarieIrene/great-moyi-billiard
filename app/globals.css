@@ -318,3 +318,4 @@ html[data-switching] main { opacity: .55; pointer-events: none; }
 .btn-call { background: #1a73e8; color: #fff; border-color: #1765cc; box-shadow: 0 2px 8px rgb(26 115 232 / 0.3); }
 .btn-whatsapp { background: #25d366; color: #fff; border-color: #1ebe5b; box-shadow: 0 2px 8px rgb(37 211 102 / 0.3); }
 .btn-call:hover, .btn-whatsapp:hover { filter: brightness(1.06); }
+.code-input { font-size: 1.35rem; letter-spacing: 0.35em; font-variant-numeric: tabular-nums; }

@@ -12,7 +12,7 @@ export default async function ForgotPasswordPage() {
   return (
     <AuthShell
       title={t("Forgot your password?")}
-      intro={t("Enter the phone number or email of your account. We will send you a link to choose a new password.")}
+      intro={t("Enter the email or phone number of your account. We will help you choose a new password.")}
     >
       <ForgotForm />
     </AuthShell>

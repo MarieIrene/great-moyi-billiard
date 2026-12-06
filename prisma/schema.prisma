@@ -38,6 +38,8 @@ model PasswordReset {
   userId    String
   user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
   tokenHash String    @unique
+  kind      String    @default("link") // "link" (email or staff) or "code" (SMS)
+  attempts  Int       @default(0)      // wrong codes typed
   expiresAt DateTime
   usedAt    DateTime?
   createdAt DateTime  @default(now())

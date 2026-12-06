@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
+import NextStep from "./NextStep";
 import { ContactButtons, ExportButton, Feedback, Filters, History, PageTitle, Panel, Status, changedFields, found, useAction } from "./ui";
 import { formatRWF, formatWhen, normalizePhone } from "@/lib/format";
 import { ORDER_STATUSES, PAYMENT_STATUSES, labelOf, orderTotals } from "@/lib/workflow";
@@ -66,6 +67,8 @@ function OrderPanel({ order, onClose }) {
         <Link className="btn btn-line btn-sm" href={`/admin/orders/${saved.id}/print`}>Print</Link>
       </div>
 
+      <NextStep kind="orders" record={saved} onSaved={(item) => { setSaved(item); setForm(toForm(item)); }} />
+
       <form className="form panel-form" onSubmit={onSubmit}>
         <h3>Prices</h3>
         {locked && <p className="muted">Prices are locked because this order has been paid.</p>}
@@ -82,7 +85,7 @@ function OrderPanel({ order, onClose }) {
         </div>
         <p className="sum-row sum-total"><span>{preview.final ? "Total" : "Total so far"}</span><b>{formatRWF(preview.total)}</b></p>
 
-        <h3>Progress</h3>
+        <h3>Change by hand</h3>
         <div className="form-row">
           <label>Order status
             <select value={form.status} onChange={set("status")}>{ORDER_STATUSES.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}</select>

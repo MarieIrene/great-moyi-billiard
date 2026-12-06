@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import NextStep from "./NextStep";
 import { ContactButtons, ExportButton, Feedback, Filters, History, PageTitle, Panel, Status, changedFields, found, useAction } from "./ui";
 import { formatDay, formatRWF, normalizePhone } from "@/lib/format";
 import { BOOKING_STATUSES, PAYMENT_STATUSES, labelOf } from "@/lib/workflow";
@@ -46,6 +47,8 @@ function BookingPanel({ booking, onClose }) {
         {saved.txId && <div><dt>MoMo transaction</dt><dd>{saved.txId}</dd></div>}
       </dl>
       <div className="actions"><ContactButtons phone={saved.phone} text={update} /></div>
+
+      <NextStep kind="bookings" record={saved} onSaved={(item) => { setSaved(item); setForm(toForm(item)); }} />
 
       <form className="form panel-form" onSubmit={onSubmit}>
         <div className="form-row">

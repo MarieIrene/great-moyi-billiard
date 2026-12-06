@@ -227,3 +227,12 @@ body { background: var(--soft); }
 .profile-facts li { display: flex; align-items: center; gap: 0.55rem; overflow-wrap: anywhere; }
 .profile-facts svg { flex: none; color: var(--gold-dark); }
 @media (max-width: 900px) { .profile-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* What to do next, at the top of an order or booking */
+.next-step { margin: 1rem 0; padding: 1rem 1.1rem; border: 1px solid var(--line-gold, #e6d3a3); border-left: 4px solid var(--secondary, #d4a43a); border-radius: 12px; background: var(--soft, #fbf7ee); }
+.next-step h3 { margin: 0.15rem 0 0.35rem; font-size: 1.15rem; }
+.next-step p { margin: 0 0 0.6rem; }
+.next-step .actions { align-items: center; }
+.next-step-kicker { display: flex; align-items: center; gap: 0.35rem; margin: 0 !important; font-size: 0.78rem; font-weight: 750; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gold-ink, #8a6a1c); }
+.next-step-done { border-left-color: #2e9d5b; }
+.next-step-done .next-step-kicker { color: #2e7d4f; }

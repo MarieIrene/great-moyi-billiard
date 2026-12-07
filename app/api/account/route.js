@@ -1,5 +1,5 @@
 import { changePassword, createSession, getUser, updateProfile, userCookieOptions, USER_COOKIE } from "@/lib/accounts";
-import { claimRecord } from "@/lib/db";
+import { claimRecord, markSeen } from "@/lib/db";
 import { json, rateLimited, readBody, reply, tooMany } from "@/lib/api";
 
 // Everything a customer can change in their own account.
@@ -21,6 +21,10 @@ export async function POST(request) {
     const res = json({ ok: true });
     res.cookies.set(USER_COOKIE, createSession(result.item), userCookieOptions);
     return res;
+  }
+  if (body?.action === "seen") {
+    await markSeen(user.id, body.section);
+    return json({ ok: true });
   }
   if (body?.action === "claim") {
     const result = await claimRecord(user.id, body.ref, body.phone);

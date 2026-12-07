@@ -25,6 +25,8 @@ model User {
   sessionKey   String // changing it logs the account out on every device
   blocked      Boolean         @default(false)
   resetAskedAt DateTime? // the customer asked for a new password and is waiting for staff
+  ordersSeenAt   DateTime? // last time the customer opened My orders (for the "new updates" badge)
+  bookingsSeenAt DateTime? // last time the customer opened My bookings
   createdAt    DateTime        @default(now())
   updatedAt    DateTime        @updatedAt
   orders       Order[]

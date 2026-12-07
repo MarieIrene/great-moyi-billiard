@@ -9,7 +9,7 @@ export async function generateMetadata() {
 }
 
 export default async function BookingsPage() {
-  const [{ bookings }, t, lang] = await Promise.all([loadAccount(), getT(), getLang()]);
+  const [{ bookings, user }, t, lang] = await Promise.all([loadAccount(), getT(), getLang()]);
   return (
     <div className="acc-page">
       <div className="acc-hello">
@@ -19,7 +19,7 @@ export default async function BookingsPage() {
           <Link href="/book?tab=track" className="btn btn-line">{t("Track an order or booking")}</Link>
         </div>
       </div>
-      {bookings.length === 0 ? <p className="notice">{t("You have no bookings yet.")}</p> : <RecordList list={bookings} t={t} lang={lang} />}
+      {bookings.length === 0 ? <p className="notice">{t("You have no bookings yet.")}</p> : <RecordList list={bookings} t={t} lang={lang} seenAt={user.bookingsSeenAt || null} />}
     </div>
   );
 }

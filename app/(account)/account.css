@@ -139,3 +139,4 @@
 .acc-profile ul { display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; margin: 0; padding: 0; list-style: none; color: var(--muted); }
 .acc-profile li { display: flex; align-items: center; gap: 0.4rem; }
 .acc-profile svg { color: var(--gold-dark); }
+.acc-new { display: inline-block; margin-left: 0.5rem; padding: 0.1rem 0.5rem; border-radius: 999px; background: var(--secondary); color: var(--on-gold); font-size: 0.72rem; font-weight: 750; vertical-align: middle; }

@@ -26,7 +26,7 @@ export async function AuthShell({ title, intro, children }) {
           <ul className="auth-perks">
             <li><FiPackage aria-hidden="true" /><span><b>{t("All your orders in one place")}</b>{t("See what you ordered and where it is.")}</span></li>
             <li><FiTruck aria-hidden="true" /><span><b>{t("Delivery and installation")}</b>{t("Free in our service areas, with a guarantee.")}</span></li>
-            <li><FiCreditCard aria-hidden="true" /><span><b>{t("Pay with Mobile Money")}</b>{t("Only after we confirm the price with you.")}</span></li>
+            <li><FiCreditCard aria-hidden="true" /><span><b>{t("Pay with Mobile Money")}</b>{t("Pay on the website in one tap, from your phone.")}</span></li>
             <li><FiClock aria-hidden="true" /><span><b>{t(settings.hours)}</b>{t("Our team is here to help.")}</span></li>
           </ul>
           <p className="auth-secure"><FiLock aria-hidden="true" /> {t("Your password is encrypted. Our team can never see it.")}</p>

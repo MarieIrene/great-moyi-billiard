@@ -9,19 +9,19 @@ import Providers from "@/components/Providers";
 import { getUser, getViewer } from "@/lib/accounts";
 import { getCustomerRecords, getGallery, getSettings } from "@/lib/db";
 import { site } from "@/lib/site";
+import { unseen } from "@/lib/workflow";
 
 export const dynamic = "force-dynamic";
 
 async function customerSide() {
   const account = await getUser();
   const records = await getCustomerRecords(account.id);
-  const open = (r) => !["completed", "cancelled"].includes(r.status);
   return {
     name: account.firstName ? `${account.firstName} ${account.lastName}`.trim() : account.name,
     phone: account.phone,
     counts: {
-      orders: records.filter((r) => r.kind === "order" && open(r)).length,
-      bookings: records.filter((r) => r.kind === "booking" && open(r)).length,
+      orders: unseen(records.filter((r) => r.kind === "order"), account.ordersSeenAt),
+      bookings: unseen(records.filter((r) => r.kind === "booking"), account.bookingsSeenAt),
     },
   };
 }

@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -8,7 +8,7 @@ import {
 import Logo from "./Logo";
 import { LanguageSwitch, ThemeToggle, useT } from "./Prefs";
 import { useCart } from "./Providers";
-import { logout } from "@/lib/client";
+import { logout, send } from "@/lib/client";
 
 const MINE = [
   ["/account", "Overview", FiGrid],
@@ -42,6 +42,16 @@ export function CustomerSidebar({ name, phone, counts = {} }) {
   const t = useT();
   const pathname = usePathname();
   const cart = useCart();
+    // Opening My orders or My bookings marks its updates as read, so its number goes away.
+  const section = pathname.startsWith("/account/orders") ? "orders" : pathname.startsWith("/account/bookings") ? "bookings" : "";
+  const waiting = section ? counts[section] : 0;
+  // The number that was read, per section; it stays hidden until the server sends a new one.
+  const [read, setRead] = useState({});
+  useEffect(() => {
+    if (!waiting || read[section] === waiting) return;
+    send("/api/account", { action: "seen", section }).then(() => setRead((r) => ({ ...r, [section]: waiting }))).catch(() => {});
+  }, [section, waiting]);
+  const shown = (key) => (key === section || read[key] === counts[key] ? 0 : counts[key]);
   const initials = name.split(" ").filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join("");
   const item = ([href, label, Icon, count]) => {
     const current = href === "/account" || href === "/" ? pathname === href : pathname.startsWith(href);
@@ -49,7 +59,7 @@ export function CustomerSidebar({ name, phone, counts = {} }) {
       <Link key={href} href={href} aria-current={current ? "page" : undefined} title={t(label)}>
         <Icon aria-hidden="true" />
         <span className="acc-label">{t(label)}</span>
-        {count && counts[count] > 0 && <span className="acc-count" aria-label={t("{n} in progress", { n: counts[count] })}>{counts[count]}</span>}
+        {count && shown(count) > 0 && <span className="acc-count" aria-label={t("{n} new updates", { n: shown(count) })}>{shown(count)}</span>}
       </Link>
     );
   };

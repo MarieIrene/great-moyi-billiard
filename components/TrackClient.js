@@ -1,12 +1,13 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
+import { FiCheck, FiCopy, FiSmartphone } from "react-icons/fi";
 import Link from "next/link";
 import { useSettings, useUser } from "./Providers";
 import Ball, { Shine } from "./Ball";
 import ContactLink from "./ContactLink";
 import { useLang, useT } from "./Prefs";
 import { rememberRef, savedRefs, send } from "@/lib/client";
-import { formatDay, formatRWF, formatWhen } from "@/lib/format";
+import { formatDay, formatRWF, formatWhen, momoDial } from "@/lib/format";
 import { BOOKING_STATUSES, ORDER_STATUSES, labelOf } from "@/lib/workflow";
 
 function Steps({ record }) {
@@ -71,6 +72,17 @@ function BookingDetails({ record }) {
   );
 }
 
+function CopyButton({ text }) {
+  const t = useT();
+  const [copied, setCopied] = useState(false);
+  const copy = () => navigator.clipboard?.writeText(text).then(() => { setCopied(true); setTimeout(() => setCopied(false), 2000); });
+  return (
+    <button type="button" className="btn btn-line" onClick={copy}>
+      {copied ? <><FiCheck aria-hidden="true" /> {t("Copied")}</> : <><FiCopy aria-hidden="true" /> {t("Copy the number")}</>}
+    </button>
+  );
+}
+
 function Payment({ record, onPay, busy }) {
   const t = useT();
   const settings = useSettings();
@@ -78,16 +90,29 @@ function Payment({ record, onPay, busy }) {
   if (record.paymentStatus === "refunded") return <p className="notice">{t("Your payment has been refunded.")}</p>;
   if (!record.canPay) return null;
   const amount = record.kind === "order" ? record.totals.total : record.price;
+  const dial = momoDial(settings.momoCode, amount);
   return (
     <section className="pay">
       <h3>{t("Pay {amount} with MoMo", { amount: formatRWF(amount) })}</h3>
       {record.paymentStatus === "submitted" && <p className="notice notice-ok">{t("We are checking transaction")} <b>{record.txId}</b>. {t("If you made a mistake, send it again below.")}</p>}
       {settings.momoCode ? (
         <>
-          <dl className="facts">
-            <div><dt>{t("MoMo number or code")}</dt><dd>{settings.momoCode}</dd></div>
-            {settings.momoName && <div><dt>{t("Name")}</dt><dd>{settings.momoName}</dd></div>}
-          </dl>
+          <ol className="pay-steps">
+            <li>
+              <b>{t("Pay {amount} to {number}", { amount: formatRWF(amount), number: settings.momoCode })}</b>
+              {settings.momoName && <span className="small muted"> ({settings.momoName})</span>}
+              <div className="actions">
+                {dial && (
+                  <a className="btn btn-gold" href={`tel:${dial.replace(/#/g, "%23")}`}>
+                    <FiSmartphone aria-hidden="true" /> {t("Pay now with MoMo")}
+                  </a>
+                )}
+                <CopyButton text={settings.momoCode} />
+              </div>
+              {dial && <p className="small muted">{t("On your phone, this opens MTN MoMo with the number and amount filled in. You only enter your PIN. On a computer, dial {code} on your phone.", { code: dial })}</p>}
+            </li>
+            <li><b>{t("Send us the transaction ID")}</b> <span className="small muted">{t("It is in the MoMo message you receive after paying.")}</span></li>
+          </ol>
           <form className="form" onSubmit={(e) => { e.preventDefault(); onPay(new FormData(e.currentTarget).get("txId")); }}>
             <label>{t("Transaction ID, from your MoMo message")}<input name="txId" required minLength={4} maxLength={60} autoComplete="off" /></label>
             <button className="btn btn-gold" disabled={busy}>{t("I have paid")}</button>

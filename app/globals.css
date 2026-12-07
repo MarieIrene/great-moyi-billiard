@@ -319,3 +319,7 @@ html[data-switching] main { opacity: .55; pointer-events: none; }
 .btn-whatsapp { background: #25d366; color: #fff; border-color: #1ebe5b; box-shadow: 0 2px 8px rgb(37 211 102 / 0.3); }
 .btn-call:hover, .btn-whatsapp:hover { filter: brightness(1.06); }
 .code-input { font-size: 1.35rem; letter-spacing: 0.35em; font-variant-numeric: tabular-nums; }
+.pay-steps { display: grid; gap: 0.9rem; margin: 0.6rem 0 1rem; padding-left: 1.2rem; }
+.pay-steps li::marker { font-weight: 800; color: var(--gold-ink); }
+.pay-steps .actions { margin-top: 0.55rem; }
+.pay-steps p { margin: 0.4rem 0 0; }

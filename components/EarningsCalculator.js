@@ -25,17 +25,18 @@ export function Choice({ legend, name, options, value, onChange }) {
 export default function EarningsCalculator() {
   const t = useT();
   const [token, setToken] = useState(200);
-  const [coins, setCoins] = useState(1);
   const [games, setGames] = useState(30);
   const [days, setDays] = useState(6);
-  const perDay = token * coins * games;
+  const perDay = token * games;
   const perMonth = Math.round((perDay * days * 52) / 12 / 100) * 100;
 
   return (
     <div className="calc">
       <div className="calc-inputs">
-        <Choice legend={t("Token value (RWF)")} name="token" options={[100, 200, 300]} value={token} onChange={setToken} />
-        <Choice legend={t("Coins per game")} name="coins" options={[1, 2, 3]} value={coins} onChange={setCoins} />
+        <label className="range">
+          <span>{t("Token value (RWF)")} <b>{formatRWF(token)}</b></span>
+          <input type="range" min="100" max="5000" step="100" value={token} onChange={(e) => setToken(Number(e.target.value))} />
+        </label>
         <label className="range">
           <span>{t("Games per day")} <b>{games}</b></span>
           <input type="range" min="5" max="120" step="5" value={games} onChange={(e) => setGames(Number(e.target.value))} />

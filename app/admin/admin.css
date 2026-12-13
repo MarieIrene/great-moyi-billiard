@@ -16,16 +16,12 @@ body { background: var(--soft); }
   background: radial-gradient(20rem 16rem at 0% 0%, color-mix(in srgb, var(--gold-light) 24%, transparent), transparent 70%), radial-gradient(18rem 14rem at 100% 100%, color-mix(in srgb, var(--secondary) 12%, transparent), transparent 70%), var(--surface); }
 .side .logo { height: 104px; }
 .side-head { display: flex; justify-content: space-between; align-items: center; padding: 0 0.4rem 0.9rem; border-bottom: 1px solid var(--line); }
-.menu-toggle { display: none; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--primary); font-size: 1.4rem; }
 .side nav p { margin: 1.4rem 0 0.4rem; padding: 0 0.7rem; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 .side nav a, .side nav button { display: flex; align-items: center; gap: 0.7rem; width: 100%; min-height: 44px; margin-bottom: 2px; padding: 0.35rem 0.6rem; border: 0; border-radius: 11px; background: none; color: var(--primary); font: inherit; font-weight: 600; text-align: left; transition: background 0.15s, color 0.15s; }
 .side nav a svg, .side nav button svg { flex: none; box-sizing: content-box; width: 17px; height: 17px; padding: 7px; border-radius: 9px; background: var(--secondary-soft); color: var(--gold-dark); }
 .side nav a:hover, .side nav button:hover { background: var(--secondary-soft); color: var(--gold-ink); }
 .side nav a[aria-current] { background: var(--gold-grad); color: var(--on-gold); box-shadow: var(--shadow-sm); }
 .side nav a[aria-current] svg { background: rgb(255 255 255 / 0.45); color: var(--on-gold); }
-/* Inside the phone drawer the drawer already draws the panel. */
-.side-in-drawer { position: static; height: auto; overflow: visible; padding: 0; border: 0; box-shadow: none; background: none; }
-.side-in-drawer nav > div:first-child p { margin-top: 0.2rem; }
 .count { margin-left: auto; min-width: 22px; padding: 0 6px; border-radius: 11px; background: var(--gold-grad-deep); color: var(--on-gold); font-size: 0.82rem; font-weight: 750; line-height: 22px; text-align: center; }
 [aria-current] > .count { background: var(--surface); color: var(--primary); }
 .side-foot { margin-top: 1.6rem; padding-top: 1rem; border-top: 1px solid var(--line); }
@@ -143,14 +139,6 @@ body { background: var(--soft); }
   .records td[data-label]::before { content: attr(data-label); color: var(--muted); }
   .records .clip { max-width: none; }
 }
-@media (max-width: 900px) {
-  .admin { display: block; }
-  .side .logo { height: 56px; }
-  .side:not(.side-in-drawer) { z-index: 20; height: auto; padding: 0.5rem 0.75rem; border-right: 0; border-bottom: 1px solid var(--line); box-shadow: 0 6px 18px rgb(138 90 18 / 0.06); }
-  .side-head { padding-bottom: 0; border-bottom: 0; }
-  .menu-toggle { display: grid; }
-  .side-links { display: none; }
-}
 @media (max-width: 600px) {
   .admin-search { flex: 1 1 100%; }
   .settings-grid { grid-template-columns: minmax(0, 1fr); }
@@ -236,3 +224,34 @@ body { background: var(--soft); }
 .next-step-kicker { display: flex; align-items: center; gap: 0.35rem; margin: 0 !important; font-size: 0.78rem; font-weight: 750; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gold-ink, #8a6a1c); }
 .next-step-done { border-left-color: #2e9d5b; }
 .next-step-done .next-step-kicker { color: #2e7d4f; }
+
+/* Navigation, phone first: a top bar and a bar of five sections at the bottom. */
+.admin { display: block; }
+.side { display: none; }
+.admin-top { position: sticky; top: 0; z-index: 20; display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; padding: 0.45rem 0.9rem; border-bottom: 1px solid var(--line); border-top: 3px solid var(--secondary); background: color-mix(in srgb, var(--surface) 94%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.admin-top .logo { height: 48px; }
+.admin-top-actions { display: flex; align-items: center; gap: 0.4rem; color: var(--primary); }
+.bottom-nav { position: fixed; inset: auto 0 0; z-index: 30; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 0.3rem 0.3rem calc(0.3rem + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: color-mix(in srgb, var(--surface) 96%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 -6px 20px rgb(138 90 18 / 0.08); }
+.bottom-nav a { position: relative; display: grid; justify-items: center; gap: 0.15rem; min-height: 54px; padding: 0.4rem 0.15rem 0.3rem; border-radius: 12px; color: var(--muted); font-size: 0.72rem; font-weight: 650; text-align: center; text-decoration: none; }
+.bottom-nav a svg { width: 22px; height: 22px; }
+.bottom-nav a[aria-current] { color: var(--gold-ink); background: var(--secondary-soft); }
+.bottom-nav .count { position: absolute; top: 2px; left: calc(50% + 6px); margin: 0; min-width: 19px; padding: 0 5px; font-size: 0.7rem; line-height: 19px; }
+.admin-main { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
+
+/* The pages of the open section, as tabs */
+.section-tabs { display: flex; gap: 0.35rem; margin: -0.25rem 0 0.25rem; padding: 0.3rem; overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); box-shadow: var(--shadow-sm); scrollbar-width: none; }
+.section-tabs::-webkit-scrollbar { display: none; }
+.section-tabs a { display: inline-flex; align-items: center; gap: 0.45rem; flex: none; min-height: 40px; padding: 0.35rem 0.9rem; border-radius: 10px; color: var(--primary); font-weight: 650; white-space: nowrap; text-decoration: none; }
+.section-tabs a:hover { background: var(--secondary-soft); }
+.section-tabs a[aria-current] { background: var(--gold-grad); color: var(--on-gold); box-shadow: var(--shadow-sm); }
+.section-tabs .count { margin-left: 0; }
+
+/* Computers: a short side menu instead of the bars. */
+@media (min-width: 901px) {
+  .admin { display: grid; grid-template-columns: 230px minmax(0, 1fr); }
+  .side { display: block; }
+  .admin-top, .bottom-nav { display: none; }
+  .admin-main { padding-bottom: clamp(1.25rem, 3vw, 2.25rem); }
+  .side-links > div:first-child { margin-top: 1rem; }
+  .side-links .nav-label { flex: 1; }
+}

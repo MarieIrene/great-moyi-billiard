@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Ball, { Shine } from "./Ball";
 import TableArt from "./TableArt";
 
@@ -69,10 +70,10 @@ const DRAWINGS = {
   ),
 };
 
-export default function ProductArt({ product }) {
+// Photos are resized for each screen and sent as small modern images (next/image).
+export default function ProductArt({ product, sizes = "(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 360px", priority = false }) {
   if (product.image) {
-    // eslint-disable-next-line @next/next/no-img-element
-    return <img src={product.image} alt={product.name} className="product-photo" loading="lazy" />;
+    return <Image src={product.image} alt={product.name} className="product-photo" width={900} height={675} sizes={sizes} priority={priority} />;
   }
   const kind = drawingFor(product);
   const label = `Drawing of ${product.name}`;

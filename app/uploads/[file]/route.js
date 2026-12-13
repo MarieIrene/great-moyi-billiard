@@ -7,6 +7,6 @@ export async function GET(_request, { params }) {
   const photo = await prisma.upload.findUnique({ where: { id: file } });
   if (!photo) return new Response("Not found", { status: 404 });
   return new Response(photo.data, {
-    headers: { "Content-Type": photo.type, "Cache-Control": "public, max-age=31536000, immutable" },
+    headers: { "Content-Type": photo.type, "Cache-Control": "public, max-age=31536000, s-maxage=31536000, immutable" },
   });
 }

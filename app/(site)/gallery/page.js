@@ -1,3 +1,4 @@
+import Image from "next/image";
 import PageHead from "@/components/PageHead";
 import { getGallery } from "@/lib/db";
 import { getT } from "@/lib/i18n-server";
@@ -17,8 +18,7 @@ export default async function GalleryPage() {
         <div className="gallery">
           {photos.map((p) => (
             <figure key={p.id}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={p.image} alt={p.caption} loading="lazy" />
+              <Image src={p.image} alt={p.caption} width={900} height={675} sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 400px" />
               <figcaption>{p.caption}</figcaption>
             </figure>
           ))}

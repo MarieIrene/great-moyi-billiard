@@ -156,7 +156,7 @@ export const ProductsManager = ({ items }) => (
     title="Products" noun="product" resource="products" items={items} fields={PRODUCT_FIELDS} searchIn="name"
     intro="If you enter a stock quantity, it goes down when you confirm an order and goes back up if you cancel it."
     row={(p) => ({
-      media: <ProductArt product={p} />,
+      media: <ProductArt product={p} sizes="80px" />,
       name: p.name,
       detail: priceLabel(p) || "No price yet",
       tags: [p.featured && "Home page", p.stockQty != null && `${p.stockQty} in stock`, !isAvailable(p) && "Out of stock"],

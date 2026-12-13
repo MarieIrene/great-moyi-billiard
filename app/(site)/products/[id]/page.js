@@ -33,7 +33,7 @@ export default async function ProductPage({ params }) {
         <Link href={`/products?category=${product.category}`}>{category && t(category.label)}</Link>
       </nav>
       <div className="product-detail">
-        <div className="product-visual product-visual-lg"><ProductArt product={product} /></div>
+        <div className="product-visual product-visual-lg"><ProductArt product={product} sizes="(max-width: 900px) 100vw, 600px" priority /></div>
         <div>
           <h1>{product.name}</h1>
           {priceLabel(product) && <p className="price price-lg">{priceLabel(product)}</p>}

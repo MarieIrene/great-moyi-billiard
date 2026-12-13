@@ -53,7 +53,7 @@ export default function CartDrawer() {
             <ul className="cart-lines">
               {items.map((i) => (
                 <li key={`${i.id}-${i.size}`}>
-                  <div className="cart-thumb"><ProductArt product={i} /></div>
+                  <div className="cart-thumb"><ProductArt product={i} sizes="80px" /></div>
                   <div>
                     <Link href={`/products/${i.id}`} onClick={() => setOpen(false)}><b>{i.name}</b></Link>
                     <p className="small muted">{[i.size, priceLabel(i)].filter(Boolean).join(" · ")}</p>

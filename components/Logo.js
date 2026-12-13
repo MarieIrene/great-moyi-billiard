@@ -7,9 +7,9 @@ export function LogoImage({ className = "" }) {
   return (
     <>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/logo.webp" alt="Moyi Billiards" width="756" height="578" className={`logo-image logo-for-light ${className}`} />
+      <img src="/logo-sm.webp" alt="Moyi Billiards" width="300" height="229" className={`logo-image logo-for-light ${className}`} />
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/logo-on-dark.webp" alt="Moyi Billiards" width="756" height="578" className={`logo-image logo-for-dark ${className}`} />
+      <img src="/logo-on-dark-sm.webp" alt="Moyi Billiards" width="300" height="229" className={`logo-image logo-for-dark ${className}`} />
     </>
   );
 }

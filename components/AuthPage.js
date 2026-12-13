@@ -18,9 +18,9 @@ export async function AuthShell({ title, intro, children }) {
       <div className="container auth-shell">
         <aside className="auth-brand">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logo.webp" alt="" width="756" height="578" className="auth-logo logo-for-light" />
+          <img src="/logo-sm.webp" alt="" width="300" height="229" className="auth-logo logo-for-light" />
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logo-on-dark.webp" alt="" width="756" height="578" className="auth-logo logo-for-dark" />
+          <img src="/logo-on-dark-sm.webp" alt="" width="300" height="229" className="auth-logo logo-for-dark" />
           <h2>{t("Everything for pool, in one account")}</h2>
           <p>{t("Order tables, book our team and follow every step, from your phone or computer.")}</p>
           <ul className="auth-perks">

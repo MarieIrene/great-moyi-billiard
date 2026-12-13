@@ -63,7 +63,9 @@ export function CustomerSidebar({ name, phone, counts = {} }) {
       </Link>
     );
   };
+  const bottom = BOTTOM;
   return (
+    <>
     <aside className="acc-side">
       <Logo className="acc-logo" />
       <Link href="/account" className="acc-user" title={name}>
@@ -85,6 +87,48 @@ export function CustomerSidebar({ name, phone, counts = {} }) {
       </nav>
       <LogoutButton className="acc-logout"><span className="acc-label">{t("Log out")}</span></LogoutButton>
     </aside>
+    {/* Phones: the five most used places, at the bottom of the screen. */}
+    <nav className="acc-bottom" aria-label={t("My dashboard")}>
+      {bottom.map(([href, label, Icon, count]) => {
+        const on = href === "/account" ? pathname === href : href === "/account/profile" ? /^\/account\/(profile|settings)/.test(pathname) : pathname.startsWith(href);
+        const n = count ? shown(count) : 0;
+        return (
+          <Link key={href} href={href} aria-current={on ? "page" : undefined}>
+            <Icon aria-hidden="true" />
+            <span>{t(label)}</span>
+            {n > 0 && <b className="acc-count" aria-label={t("{n} new updates", { n })}>{n}</b>}
+          </Link>
+        );
+      })}
+      {cart?.count > 0 ? (
+        <button type="button" onClick={() => cart.setOpen(true)}>
+          <FiShoppingCart aria-hidden="true" /><span>{t("Cart")}</span><b className="acc-count">{cart.count}</b>
+        </button>
+      ) : (
+        <Link href="/products" aria-current={pathname.startsWith("/products") ? "page" : undefined}><FiPackage aria-hidden="true" /><span>{t("Shop")}</span></Link>
+      )}
+    </nav>
+    </>
+  );
+}
+
+const BOTTOM = [
+  ["/account", "Overview", FiGrid],
+  ["/account/orders", "Orders", FiShoppingBag, "orders"],
+  ["/account/bookings", "Bookings", FiCalendar, "bookings"],
+  ["/account/profile", "Account", FiUser],
+];
+
+// On phones, My profile and Settings share one place in the bottom bar: tabs switch between them.
+function AccountTabs() {
+  const t = useT();
+  const pathname = usePathname();
+  if (!/^\/account\/(profile|settings)/.test(pathname)) return null;
+  return (
+    <nav className="acc-tabs" aria-label={t("Account")}>
+      <Link href="/account/profile" aria-current={pathname.startsWith("/account/profile") ? "page" : undefined}>{t("My profile")}</Link>
+      <Link href="/account/settings" aria-current={pathname.startsWith("/account/settings") ? "page" : undefined}>{t("Settings")}</Link>
+    </nav>
   );
 }
 
@@ -104,7 +148,10 @@ export default function DashboardShell({ name, phone, counts = {}, children }) {
             <LogoutButton className="btn btn-ink btn-sm acc-top-logout"><span>{t("Log out")}</span></LogoutButton>
           </div>
         </header>
-        <main id="main" className="acc-content">{children}</main>
+        <main id="main" className="acc-content">
+          <AccountTabs />
+          {children}
+        </main>
       </div>
     </div>
   );

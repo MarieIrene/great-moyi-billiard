@@ -95,28 +95,36 @@
 /* On shop pages the same side menu sits beside the usual header, page and footer.
    The menu replaces the header links, so those are hidden. */
 .acc-site { background: var(--paper); }
-.header-side .nav, .header-side .menu-btn { display: none !important; }
-.header-side .header-tools { margin-left: auto; }
-.header-side .header-inner > .logo { display: none; }
+/* With the side menu (computers), the header drops what the side menu already has.
+   Phones have no side menu, so they keep the logo and the menu button. */
+@media (min-width: 861px) {
+  .header-side .nav, .header-side .menu-btn { display: none !important; }
+  .header-side .header-tools { margin-left: auto; }
+  .header-side .header-inner > .logo { display: none; }
+}
 
 @media (max-width: 1150px) {
   .acc-grid { grid-template-columns: minmax(0, 1fr); }
   .acc-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-/* Tablets and phones: the side menu stays on the left as a slim bar of icons. */
+/* The bottom bar and the profile/settings tabs are only for phones and tablets. */
+.acc-bottom, .acc-tabs { display: none; }
+
+/* Tablets and phones: no side menu; the main places sit in a bar at the bottom. */
 @media (max-width: 860px) {
-  .acc { grid-template-columns: 72px minmax(0, 1fr); }
-  .acc-side { align-items: center; gap: 0.6rem; padding: 0.9rem 0.5rem; }
-  .acc-label, .acc-nav-title { display: none !important; }
-  .acc-logo { width: 54px; margin: 0.2rem 0; }
-  .acc-user { padding: 0; border: 0; background: none; }
-  .acc-avatar { width: 40px; height: 40px; font-size: 0.9rem; }
-  .acc-nav { gap: 0.35rem; padding-top: 0.5rem; border-top: 1px solid var(--line); }
-  .acc-nav :is(a, .acc-cart) { justify-content: center; width: 52px; min-height: 48px; padding: 0; }
-  .acc-nav p.acc-nav-title + a { margin-top: 0; }
-  .acc-count { position: absolute; top: 1px; right: 1px; min-width: 18px; padding: 0 0.3rem; font-size: 0.68rem; }
-  .acc-logout { justify-content: center; width: 52px; padding: 0; }
+  .acc { display: block; }
+  .acc-side { display: none; }
+  .acc-bottom { position: fixed; inset: auto 0 0; z-index: 40; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); padding: 0.3rem 0.3rem calc(0.3rem + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: color-mix(in srgb, var(--surface) 96%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 -6px 20px rgb(138 90 18 / 0.08); }
+  .acc-bottom :is(a, button) { position: relative; display: grid; justify-items: center; gap: 0.15rem; min-height: 54px; padding: 0.4rem 0.15rem 0.3rem; border: 0; border-radius: 12px; background: none; color: var(--muted); font: inherit; font-size: 0.72rem; font-weight: 650; text-align: center; text-decoration: none; cursor: pointer; }
+  .acc-bottom svg { width: 22px; height: 22px; }
+  .acc-bottom [aria-current="page"] { background: var(--secondary-soft); color: var(--gold-ink); }
+  .acc-bottom .acc-count { position: absolute; top: 2px; left: calc(50% + 6px); margin: 0; min-width: 19px; padding: 0 5px; background: var(--gold-grad-deep); color: var(--on-gold); font-size: 0.7rem; line-height: 19px; }
+  .acc-main { padding-bottom: calc(4.5rem + env(safe-area-inset-bottom)); }
+  .acc ~ .wa-float { bottom: calc(5.2rem + env(safe-area-inset-bottom)); }
+  .acc-tabs { display: flex; gap: 0.35rem; margin-bottom: 1rem; padding: 0.3rem; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+  .acc-tabs a { flex: 1; min-height: 40px; display: grid; place-items: center; border-radius: 10px; color: var(--primary); font-weight: 650; text-decoration: none; }
+  .acc-tabs a[aria-current="page"] { background: var(--gold-grad); color: var(--on-gold); }
 }
 @media (max-width: 560px) {
   .acc-home span { display: none; }
@@ -130,7 +138,7 @@
   .acc-records .status { grid-column: 1 / 2; justify-self: start; }
   .acc-hello .actions { width: 100%; }
 }
-@media print { .acc { display: block; } .acc-side, .acc-top { display: none; } }
+@media print { .acc { display: block; } .acc-side, .acc-top, .acc-bottom, .acc-tabs { display: none; } }
 
 /* My profile */
 .acc-profile { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem 1.5rem; padding: clamp(1.25rem, 3vw, 1.75rem); border: 1px solid var(--line-gold); border-top: 4px solid var(--secondary); border-radius: var(--radius); background: radial-gradient(30rem 12rem at 0% 0%, color-mix(in srgb, var(--gold-light) 28%, transparent), transparent 70%), var(--surface); box-shadow: var(--shadow-sm); }
